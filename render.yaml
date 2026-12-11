@@ -1,0 +1,11 @@
+# Render Blueprint: one free static site, no build step.
+services:
+  - type: web
+    name: family-time
+    runtime: static
+    buildCommand: echo "no build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(self)

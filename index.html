@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="mn" data-lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#121212">
+<title>Family Time</title>
+<meta name="claude:search" content="Introduction website for Family Time, opening with a green coding-terminal intro over glowing neon wave lines, with a neon spotlight that follows your cursor or finger and tilting cards, a family app where kids do chores to earn coins and spend them on screen time that parents approve. Mobile-first dark page with neon lime accents and the robot mascot Lumo, who floats beside you, can be dragged around with swinging arms and legs, and explains each part. Opens with a short logo intro and typed headlines. Has a short animation, live Parent and Kid demos that greet you by name, a future plan, a sticker pack, FAQ and the team. Mongolian with an English switch.">
+<link rel="icon" type="image/svg+xml" href="a/logo.svg">
+<link rel="stylesheet" href="fonts/nunito.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE: warm, playful, plain words a parent reads in a hallway on a phone
+   IDEA: the app's own night-mode phone screen: black glass, lime glow, Lumo as host
+   PICTURE: big glowing Lumo with stickers orbiting; live phone demos you can open
+   COLOUR and TYPE: brand black #121212, neon lime #B6F23A, coin gold; Nunito 700-900
+   LAYOUT: one column on phones, sticky section chips, two-column bands above 900px */
+:root{color-scheme:dark;--bg:#121212;--panel:#1B1D18;--panel2:#23261F;--line:#33382C;--ink:#F4F6EF;--mute:#B9BEAF;--lime:#B6F23A;--lime2:#D8FF7A;--gold:#FFC83D;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=mn] .en,html[data-lang=en] .mn{display:none!important}
+a{color:var(--lime)}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:900}
+h2{font-size:clamp(30px,7vw,46px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(40px,7vw,88px) max(5vw,18px)}
+.kick{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:900;font-size:15px;margin-bottom:12px}
+.kick i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.lead{color:var(--mute);font-size:17.5px;margin-top:14px;max-width:62ch}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #22251F}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,14px) 6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{color:var(--lime)}
+.lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:800 14px Nunito,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;min-height:36px;padding:0 13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--lime);color:#121212}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px max(5vw,14px) 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14.5px}
+.chips a.on{border-color:var(--lime);color:var(--lime)}
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:28px max(5vw,18px) 52px;background:radial-gradient(ellipse 70% 46% at 50% 34%,rgba(182,242,58,.22),rgba(182,242,58,0) 70%)}
+.stage{position:relative;width:min(330px,82vw);aspect-ratio:1;margin:0 auto}
+.stage .lumo{position:absolute;inset:9% 14% 4%;width:72%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.stage .st{position:absolute;width:30%;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.st.s1{left:-4%;top:6%;transform:rotate(-10deg)}.st.s2{right:-5%;top:14%;animation-delay:-1.4s}.st.s3{left:-2%;bottom:6%;animation-delay:-2.6s}.st.s4{right:-3%;bottom:2%;animation-delay:-.7s}
+@keyframes bob{50%{translate:0 -9px}}
+.hero h1{font-size:clamp(46px,13vw,84px);margin-top:6px;letter-spacing:-.01em}
+.hero h1 b{color:var(--lime);text-shadow:0 0 26px rgba(182,242,58,.45)}
+.slogan{font-size:clamp(22px,5.6vw,32px);font-weight:900;margin-top:10px;line-height:1.15}
+.slogan small{display:block;color:var(--lime);font-size:.72em;margin-top:6px}
+.hero .lead{margin:16px auto 0}
+.loop{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:22px auto 0}
+.loop span{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 11px;font-weight:900;font-size:15px}
+.loop em{font-style:normal;color:var(--lime);font-weight:900}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:460px;margin:26px auto 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;font:900 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--lime);background:transparent;color:var(--lime);padding:0 16px}
+.btn.fill{background:var(--lime);color:#121212;box-shadow:0 0 24px rgba(182,242,58,.35)}
+.btn:focus-visible,.lang button:focus-visible,.chips a:focus-visible,summary:focus-visible,.x:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}
+/* cards */
+.grid{display:grid;gap:12px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:14px;background:rgba(182,242,58,.12);display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--lime);color:#121212;font-weight:900;font-size:22px;display:grid;place-items:center}
+.steps p{color:var(--mute)}
+.video{margin-top:26px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 0 40px rgba(182,242,58,.12)}
+.video video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.cap{color:var(--mute);font-size:14px;margin-top:10px}
+.dress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.dress figure{margin:0;background:var(--panel2);border-radius:16px;padding:8px 6px;text-align:center;font-size:13.5px;color:var(--mute);font-weight:800}
+.dress img{width:100%;aspect-ratio:1}
+/* modes */
+.mode{border-top:1px solid #22251F}
+.mode.kid{background:linear-gradient(180deg,#151a0e 0,var(--bg) 70%)}
+.split{display:grid;gap:26px}
+.phone{position:relative;display:block;width:min(300px,78vw);margin:0 auto;border-radius:38px;border:8px solid #2A2D25;background:#000;overflow:hidden;box-shadow:0 0 0 1px #3a3f33,0 30px 60px rgba(0,0,0,.6),0 0 60px rgba(182,242,58,.14);cursor:pointer;padding:0;font:inherit;color:inherit}
+.phone img{width:100%;aspect-ratio:390/780;object-fit:cover;object-position:top}
+.phone .play{position:absolute;left:50%;bottom:22px;translate:-50% 0;white-space:nowrap;background:var(--lime);color:#121212;font-weight:900;font-size:17px;border-radius:999px;padding:12px 22px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 24px rgba(182,242,58,.5)}
+.try{margin-top:20px;padding:0;list-style:none;display:grid;gap:10px}
+.try li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.try b{color:var(--ink)}
+.try li span.t{color:var(--mute)}
+.try .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:14px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.feat div{background:var(--panel2);border-radius:16px;padding:12px 14px;font-weight:800}
+.feat small{display:block;color:var(--mute);font-weight:700;font-size:14px;margin-top:2px}
+.price{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.price>span{background:#1f230f;border:1px solid #4a5a1d;border-radius:14px;padding:8px 12px;font-weight:900;white-space:nowrap}
+.price>span i{font-style:normal;color:var(--gold)}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px}
+.trust{background:linear-gradient(135deg,#1d2410,#141611);border:1px solid #3d4a1a}
+/* support */
+.faq{margin-top:22px;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 16px}
+details[open]{border-color:#4a5a1d}
+summary{list-style:none;cursor:pointer;font-weight:900;font-size:17px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel2);color:var(--lime);display:grid;place-items:center;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{color:var(--mute);padding:0 0 16px;display:grid;gap:8px}
+details b{color:var(--ink)}
+.tbd{display:inline-block;font-size:12.5px;font-weight:900;color:#121212;background:var(--gold);border-radius:6px;padding:1px 7px;margin-inline-end:6px;vertical-align:1px}
+.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.packs figure{margin:0;background:var(--panel2);border-radius:16px;overflow:hidden}
+.packs img{width:100%;aspect-ratio:900/1273;object-fit:cover}
+.packs figcaption{padding:10px 12px;font-weight:900}
+.packs figcaption small{display:block;color:var(--mute);font-weight:700}
+.team{display:grid;gap:10px;margin-top:16px}
+.person{display:flex;gap:14px;align-items:center}
+.person img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--lime)}
+.person small{display:block;color:var(--mute);font-weight:700}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+#team .note{text-align:center}
+.stores>span{border:1px dashed var(--line);border-radius:14px;padding:10px 14px;font-weight:800;color:var(--mute)}
+footer{text-align:center;padding:40px 18px 56px;color:var(--mute);border-top:1px solid #22251F}
+footer img{width:72px;margin:0 auto 10px}
+footer b{color:var(--lime);font-size:20px;display:block}
+/* demo overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center}
+.ov.open{display:flex}
+.ov .box{position:relative;width:100%;height:100%;background:#121212;display:flex;flex-direction:column}
+.ov iframe{flex:1;width:100%;border:0;display:block}
+.ovbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(6px,env(safe-area-inset-top)) 10px 6px 16px;background:#0b0b0b;border-bottom:1px solid #2a2d25;font-weight:900}
+.ovbar small{display:block;color:var(--mute);font-weight:700;font-size:12.5px}
+.x{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--lime);background:rgba(18,18,18,.92);color:var(--lime);font:900 15px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+/* v5: waves bg, terminal intro, animated how-it-works */
+html{background:#080908}
+body{background:transparent!important}
+#waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.kick{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:13.5px;letter-spacing:0}
+.kick::before{content:">";color:var(--lime);opacity:.7;margin-right:-2px}
+.kick i{display:none}
+.caret{width:.5em!important;height:1em;background:var(--lime);box-shadow:0 0 12px var(--lime);opacity:.9}
+.intro{background:#050605!important;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.intro .term{position:absolute;left:max(18px,5vw);top:max(22px,5vh);text-align:left;color:#7fb52a;font-size:clamp(11.5px,3.1vw,14px);line-height:1.7;white-space:pre;opacity:.9;text-shadow:0 0 8px rgba(182,242,58,.45)}
+.intro .term b{color:var(--lime)}
+.intro .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.intro .glyphs span{position:absolute;color:rgba(182,242,58,.22);font-size:14px;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+.intro h1{font-family:Nunito,sans-serif;text-shadow:0 0 28px rgba(182,242,58,.35)}
+.intro p{font-family:inherit!important;font-weight:700!important;font-size:clamp(14px,3.8vw,19px)!important}
+.intro .pct{font-size:13px;color:#7fb52a;margin-top:10px;min-height:1.2em}
+.intro .ilogo{position:relative;display:block;margin:0 auto}
+.intro .istack{position:absolute;left:0;right:0;top:calc(50% - clamp(55px,15vw,85px));padding:0 16px}
+.hero .code{font-family:"JetBrains Mono",ui-monospace,monospace;color:#8fc436;font-size:13px;opacity:.85;min-height:1.3em;margin-top:8px}
+/* how it works flow */
+.how{position:relative}
+.flow{list-style:none;margin:34px 0 0;padding:0;position:relative;display:grid;gap:26px}
+.rail{position:absolute;left:23px;top:24px;bottom:24px;width:4px;border-radius:4px;background:rgba(182,242,58,.12)}
+.fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:4px;background:linear-gradient(var(--lime),#d8ff7a);box-shadow:0 0 14px var(--lime),0 0 30px rgba(182,242,58,.5)}
+.rider{position:absolute;left:50%;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;transition:none;filter:drop-shadow(0 0 10px rgba(182,242,58,.8));z-index:2}
+.rider img{width:100%;height:100%;border-radius:11px}
+.rider .cn{position:absolute;right:-16px;top:-8px;font-style:normal;color:var(--gold);font-size:18px;opacity:0;transition:opacity .3s,transform .3s;transform:scale(.4);text-shadow:0 0 8px rgba(255,200,61,.8)}
+.rider.coin .cn{opacity:1;transform:scale(1)}
+.fs{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:start}
+.node{position:relative;z-index:1;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:900 20px Nunito,sans-serif;background:#141612;border:2px solid #2f3528;color:var(--mute);transition:all .5s cubic-bezier(.34,1.56,.64,1)}
+.fs.on .node{background:var(--lime);border-color:var(--lime);color:#121212;box-shadow:0 0 0 6px rgba(182,242,58,.15),0 0 26px rgba(182,242,58,.7);transform:scale(1.08)}
+.fcard{background:rgba(22,24,19,.92);border:1px solid var(--line);border-radius:24px;overflow:hidden;opacity:.45;transform:translateX(16px);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1),border-color .5s,box-shadow .5s}
+.fs.on .fcard{opacity:1;transform:none;border-color:#4a5a1d;box-shadow:0 0 30px rgba(182,242,58,.10)}
+.ftx{padding:14px 16px 16px}.ftx p{color:var(--mute);margin-top:4px}
+.scn{position:relative;height:150px;background:radial-gradient(circle at 50% 60%,rgba(182,242,58,.14),rgba(0,0,0,0) 65%),#0d0f0b;border-bottom:1px solid #22261d;overflow:hidden;display:grid;place-items:center}
+.scn *{animation-play-state:paused!important}
+.fs.on .scn *{animation-play-state:running!important}
+.mph{width:150px;height:120px;border-radius:16px;border:2px solid #3a4031;background:#141612;padding:12px;display:grid;gap:8px;align-content:start}
+.row{height:16px;border-radius:6px;background:#252a20}.r1{width:70%}
+.row.new{height:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;background:rgba(182,242,58,.15);border:1px solid var(--lime);color:var(--ink);font-weight:800;font-size:12.5px;animation:slidein 3s cubic-bezier(.16,1,.3,1) infinite}
+.row.new b{color:var(--lime)}.row.new i{margin-left:auto;font-style:normal;color:var(--gold)}
+@keyframes slidein{0%,8%{opacity:0;transform:translateX(60px)}25%,85%{opacity:1;transform:none}100%{opacity:0}}
+.vf{position:relative;width:150px;height:112px;border-radius:10px;overflow:hidden;background:#1c2117}
+.vf img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.vf .c{position:absolute;width:16px;height:16px;border:3px solid var(--lime)}
+.c.tl{left:6px;top:6px;border-right:0;border-bottom:0}.c.tr{right:6px;top:6px;border-left:0;border-bottom:0}.c.bl{left:6px;bottom:6px;border-right:0;border-top:0}.c.br{right:6px;bottom:6px;border-left:0;border-top:0}
+.vf .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 2.6s infinite}
+@keyframes flash{0%,60%{opacity:0}63%{opacity:.95}80%,100%{opacity:0}}
+.vf .rec{position:absolute;left:10px;bottom:6px;font:700 10px "JetBrains Mono",monospace;color:#ff5a5a;animation:blink 1s steps(1) infinite}
+.vf .c{animation:focus 2.6s infinite}
+@keyframes focus{0%{transform:scale(1.25)}40%,100%{transform:scale(1)}}
+.ok{width:84px;height:84px}
+.ok svg{width:100%;height:100%;fill:none;stroke:var(--lime);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(182,242,58,.8))}
+.ok circle{stroke-dasharray:145;stroke-dashoffset:145;animation:draw 2.8s infinite}
+.ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw2 2.8s infinite}
+@keyframes draw{0%{stroke-dashoffset:145}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes draw2{0%,30%{stroke-dashoffset:40}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.plus{position:absolute;right:16%;top:24%;font-weight:900;color:var(--gold);font-size:20px;animation:up 2.8s infinite;text-shadow:0 0 10px rgba(255,200,61,.6)}
+@keyframes up{0%,45%{opacity:0;transform:translateY(16px)}60%{opacity:1;transform:none}90%{opacity:0;transform:translateY(-22px)}100%{opacity:0}}
+.fc{position:absolute;left:50%;top:55%;color:var(--gold);font-size:16px;opacity:0;animation:coinfly 2.8s infinite}
+.fc2{animation-delay:.12s}.fc3{animation-delay:.24s}
+@keyframes coinfly{0%,50%{opacity:0;transform:translate(0,0) scale(.5)}60%{opacity:1}100%{opacity:0;transform:translate(var(--cx,90px),var(--cy,80px)) scale(1)}}
+.fc1{--cx:110px;--cy:90px}.fc2{--cx:-100px;--cy:85px}.fc3{--cx:10px;--cy:100px}
+.s4{grid-auto-flow:column;gap:22px}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.ring .bgc{stroke:#252a20}
+.ring .fg{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;animation:ring 3.2s infinite}
+@keyframes ring{0%,25%{stroke-dashoffset:214}70%,100%{stroke-dashoffset:0}}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-size:26px;line-height:1}
+.ring small{display:block;font-size:12px;color:var(--mute);text-align:center}
+.drop{position:absolute;left:calc(50% - 40px);top:-20px;color:var(--gold);font-size:22px;animation:drop 3.2s infinite;text-shadow:0 0 10px rgba(255,200,61,.7)}
+@keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}30%{transform:translateY(80px);opacity:1}36%,100%{transform:translateY(80px);opacity:0}}
+.lock svg{width:40px;height:40px;fill:none;stroke:var(--lime);stroke-width:2.2;stroke-linecap:round}
+.lock .sh{animation:unlock 3.2s infinite;transform-origin:16px 11px}
+@keyframes unlock{0%,70%{transform:none}80%,100%{transform:translate(5px,-3px) rotate(18deg)}}
+@media(min-width:900px){
+ .flow{gap:34px}
+ .rail{left:50%;margin-left:-2px}
+ .fs{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:28px}
+ .fs .node{grid-column:2;grid-row:1;margin-top:40px}
+ .fs .fcard{grid-row:1;grid-column:1;transform:translateX(-30px)}
+ .fs:nth-child(odd) .fcard{grid-column:3;transform:translateX(30px)}
+ .fs.on .fcard{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.scn *{animation:none!important}.fcard{opacity:1;transform:none}}
+/* v4: duo modes, laptop mockup, spotlight, tilt */
+.duo{display:grid;gap:18px;margin-top:28px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.kidcol{background:linear-gradient(180deg,#1a2110,var(--panel) 55%);border-color:#3d4a1a}
+.col .kick{margin:0}.col .ch{font-size:clamp(24px,5.6vw,32px)}
+.col .phone{width:min(260px,70vw);margin:6px auto}
+.cl{color:var(--mute)}
+.col .try,.col .feat,.col .price{margin-top:0}
+.stgrid{grid-template-columns:minmax(0,1fr)!important}
+.stshow{max-width:860px;margin-inline:auto!important;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:center;margin-top:18px}
+.sheet figcaption,.lapfig figcaption{text-align:center;color:var(--mute);font-size:13.5px;font-weight:800;padding:8px 0 2px}
+.sheet{padding:0;background:none!important}.sheet img{border-radius:14px}
+.lapfig{margin:0}
+.laptop{position:relative;width:100%}
+.lid{position:relative;aspect-ratio:16/10.4;border-radius:14px 14px 6px 6px;background:linear-gradient(160deg,#3a3e45,#24272c 55%,#1b1d21);box-shadow:inset 0 0 0 2px #4a4f57,inset 0 2px 0 #5b616a,0 18px 40px rgba(0,0,0,.55);overflow:hidden}
+.lid::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%);pointer-events:none}
+.lid .lg{position:absolute;left:50%;top:50%;width:13%;translate:-50% -50%;opacity:.35;border-radius:22%}
+.sk{position:absolute;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.k1{width:44%;left:5%;top:8%;rotate:-8deg}.k2{width:20%;right:9%;top:7%;rotate:12deg}.k3{width:22%;left:9%;bottom:8%;rotate:6deg}
+.k4{width:21%;right:7%;bottom:7%;rotate:-10deg}.k5{width:19%;left:41%;bottom:6%;rotate:-4deg}
+.base{height:9px;margin:0 -5%;border-radius:0 0 12px 12px;background:linear-gradient(#5b616a,#2b2e33);box-shadow:0 10px 18px rgba(0,0,0,.5)}
+.spot{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:35;background:radial-gradient(circle,rgba(182,242,58,.30) 0,rgba(182,242,58,.12) 32%,rgba(182,242,58,0) 68%);mix-blend-mode:screen;opacity:0;transition:opacity .45s ease;will-change:transform}
+.spot.on{opacity:1}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .6s cubic-bezier(.16,1,.3,1);position:relative}
+.tilt.tl-on{transition:transform .12s linear}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(182,242,58,.16),rgba(182,242,58,0) 55%);opacity:0;transition:opacity .4s;z-index:1}
+.tilt.tl-on::before{opacity:1}
+@media(min-width:760px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}}
+/* v3: shop/profile peek, draggable buddy, intro, typing */
+.peek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.mini{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
+.mini img{width:100%;aspect-ratio:390/430;object-fit:cover;object-position:top}
+.mini>span{padding:10px 12px 12px;display:block}.mini b{display:block;font-weight:900}.mini small{display:block;color:var(--mute);font-weight:700;font-size:13.5px;margin-top:2px}
+.mini:hover{border-color:var(--lime)}.mini:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}
+.buddy{left:0!important;top:0!important;right:auto!important;bottom:auto!important;display:block!important}
+.bl{width:84px!important;height:94px!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.bl.drag{cursor:grabbing}
+.bl svg{width:100%;height:100%;overflow:visible}
+.bub{position:absolute;bottom:78px;right:60px;width:max-content;max-width:min(230px,62vw);margin:0!important;pointer-events:none}
+.buddy.lft .bub{right:auto;left:60px;border-radius:18px 18px 18px 4px;transform-origin:0 100%}
+.grab-hint{position:absolute;top:-6px;left:50%;translate:-50% 0;font-size:11px;font-weight:900;color:var(--lime);opacity:.0;transition:opacity .4s;white-space:nowrap;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:100;background:#0b0b0b;display:grid;place-items:center;text-align:center;transition:clip-path 1s cubic-bezier(.76,0,.24,1),opacity .6s;clip-path:circle(150% at 50% 50%)}
+.intro[hidden]{display:none}
+.intro.out{clip-path:circle(0% at 50% 50%);pointer-events:none}
+.intro .ilogo{width:clamp(110px,30vw,170px);border-radius:32%;box-shadow:0 0 0 0 rgba(182,242,58,.6);animation:ipop 1s cubic-bezier(.34,1.56,.64,1) both,iglow 1.6s .8s ease-out}
+.intro h1{font-size:clamp(40px,11vw,72px);margin-top:22px;min-height:1.1em}
+.intro h1 b{color:var(--lime)}
+.intro p{color:var(--lime);font-weight:900;font-size:clamp(18px,4.6vw,26px);min-height:1.4em;margin-top:8px}
+.intro .bar2{width:min(220px,60vw);height:4px;border-radius:4px;background:#222;margin:26px auto 0;overflow:hidden}
+.intro .bar2 i{display:block;height:100%;width:0;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:fill 2.7s .2s linear forwards}
+.iskip{position:absolute;right:14px;bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #333;background:#151515;color:var(--mute);font:800 15px Nunito,sans-serif;cursor:pointer}
+@keyframes ipop{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+@keyframes iglow{0%{box-shadow:0 0 0 0 rgba(182,242,58,.6)}100%{box-shadow:0 0 0 40px rgba(182,242,58,0)}}
+@keyframes fill{to{width:100%}}
+.caret{display:inline-block;width:.08em;min-width:3px;height:.95em;background:var(--lime);margin-left:2px;vertical-align:-.08em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* v2: stickers, future, team, name sheet, buddy, motion */
+.stgrid{display:grid;gap:18px;align-items:center}
+.sheet{margin:0;border-radius:16px;overflow:hidden;background:#121212;max-width:420px}
+.sheet img{width:100%;aspect-ratio:1000/1414}
+.tl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;position:relative}
+.tl::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:3px;border-radius:3px;background:linear-gradient(var(--lime),#33382C 45%)}
+.tl li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 16px 0;margin-left:0}
+.tl li{padding-left:0;background:none;border:0}
+.tl li>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tl li.now>div{border-color:#4a5a1d;background:linear-gradient(135deg,#1d2410,#161911)}
+.tl .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--panel2);border:2px solid var(--line);color:var(--mute)}
+.tl .now .dot{background:var(--lime);border-color:var(--lime);color:#121212;box-shadow:0 0 22px rgba(182,242,58,.55)}
+.tl small{color:var(--lime);font-weight:900;font-size:14px}
+.tl p{color:var(--mute);margin-top:4px}
+.people{display:grid;gap:12px;margin-top:24px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+.pcard img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);margin:0 auto 12px;box-shadow:0 0 24px rgba(182,242,58,.25)}
+.pcard b{font-size:19px;display:block}
+.pcard small{display:block;color:var(--lime);font-weight:800;margin-top:2px}
+.pcard p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.sheetbg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.sheetbg.open{opacity:1;pointer-events:auto}
+.namebox{width:min(440px,100%);background:#1a1c17;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom));text-align:center;transform:translateY(100%);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.sheetbg.open .namebox{transform:none}
+.namebox>img{width:84px;margin:-62px auto 6px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.namebox input{width:100%;margin-top:14px;min-height:54px;border-radius:16px;border:2px solid var(--line);background:#121212;color:var(--ink);font:800 18px Nunito,sans-serif;padding:0 16px;text-align:center}
+.namebox input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(182,242,58,.2)}
+.quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
+.quick button{font:800 15px Nunito,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.namebox .btn{width:100%}
+.skip{margin-top:8px;background:none;border:0;color:var(--mute);font:800 15px Nunito,sans-serif;min-height:44px;cursor:pointer;width:100%}
+@media(min-width:700px){.sheetbg{align-items:center}.namebox{border-radius:28px;transform:translateY(40px) scale(.96);opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .4s}.sheetbg.open .namebox{opacity:1}}
+.buddy{position:fixed;z-index:40;right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;pointer-events:none;will-change:transform}
+.bl{pointer-events:auto;width:70px;height:78px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 16px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(182,242,58,.25));transform-origin:50% 90%}
+.bl img{width:100%;height:100%;transition:opacity .25s}
+.bub{pointer-events:auto;max-width:min(230px,60vw);background:var(--lime);color:#121212;font-weight:900;font-size:15px;line-height:1.3;border-radius:18px 18px 4px 18px;padding:10px 13px;margin-bottom:46px;box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:0;transform:translateY(10px) scale(.9);transform-origin:100% 100%;transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.bub.on{opacity:1;transform:none}
+.buddy.hide{opacity:0;visibility:hidden}
+.rv{opacity:0;translate:var(--fx,0) 40px;scale:.97;transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0ms),translate 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms),scale 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform .6s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;translate:0 0;scale:1}
+@media(min-width:760px){.kidcol.rv{--fx:-46px}.parcol.rv{--fx:46px}}
+.hero h1,.hero .slogan,.hero .lead,.hero .loop,.hero .cta,.hero .note{animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.hero .slogan{animation-delay:.12s}.hero .lead{animation-delay:.22s}.hero .loop{animation-delay:.32s}.hero .cta{animation-delay:.42s}.hero .note{animation-delay:.5s}
+.stage{animation:pop 1.2s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+.stage .lumo,.stage .st{will-change:transform}
+.btn,.chips a{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,border-color .3s}
+.btn:active,.phone:active{transform:scale(.97)}
+
+@media(min-width:700px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}.stgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bl{width:88px;height:98px}}
+@media(prefers-reduced-motion:reduce){.spot{display:none}.tilt{transform:none!important}.rv{opacity:1;translate:none;scale:none;transition:none}.hero *,.stage{animation:none!important}.bub,.namebox{transition:none}}
+@media(min-width:700px){
+ .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ov .box{width:400px;height:min(860px,94vh);height:min(860px,94dvh);border-radius:34px;overflow:hidden;border:8px solid #2A2D25}
+ }
+@media(min-width:960px){
+ .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:56px}
+ .mode.kid .split>.phonecol{order:-1}
+ .hero{padding-top:44px}
+ .hero .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;max-width:1140px;margin:0 auto;gap:40px}
+ .hero .lead,.loop,.cta{margin-left:0}
+ .loop{justify-content:flex-start}
+ .stage{width:420px}
+ .chips{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.stage .st{animation:none}html{scroll-behavior:auto}}
+
+
+/* v9: iPhone + Android */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;overscroll-behavior-y:none}
+@supports(overflow:clip){body{overflow-x:clip}}
+button,a,.sk2,.q,.qcats button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{-webkit-user-drag:none}
+.chips{-webkit-overflow-scrolling:touch;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.ov{height:100%;height:100dvh}
+.ov.open .box{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+@media(hover:hover) and (pointer:fine){.sk2:hover{rotate:0deg;translate:0 -10px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(182,242,58,.35));z-index:2}.swall.in .sk2:hover{scale:1.12}.sk2:hover .peel{width:22%;height:22%}}
+@media(hover:none){.mini:hover{border-color:var(--line)}}
+@media(max-width:350px){h2{font-size:clamp(26px,8.4vw,34px)!important}.qcats button{padding:7px 11px;font-size:13px}.q{font-size:15px;gap:10px;padding:12px}.qi{width:34px;height:34px}.peelflow li{font-size:13px}}
+/* v7: animated support / FAQ + sticker wall */
+.qcats{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.qcats button{font:inherit;font-weight:800;font-size:14px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:color .3s,background .3s,border-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.qcats button.on{color:#121212;background:var(--lime);border-color:var(--lime);box-shadow:0 0 18px rgba(182,242,58,.45);transform:scale(1.05)}
+.faq{margin-top:18px;display:grid;gap:10px}
+.qa{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .4s,box-shadow .4s,opacity .45s,max-height .5s cubic-bezier(.16,1,.3,1),margin .45s}
+.qa::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:scaleY(0);transform-origin:top;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.qa.open{border-color:#4a5a1d;box-shadow:0 0 0 1px rgba(182,242,58,.15),0 12px 34px rgba(0,0,0,.4),0 0 30px rgba(182,242,58,.08)}
+.qa.open::before{transform:scaleY(1)}
+.qa.hide{opacity:0;max-height:0!important;margin-top:-10px;border-width:0;pointer-events:none}
+.qa{max-height:900px}
+.q{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:64px;font-weight:900;font-size:17px;color:var(--ink)}
+.q:focus-visible{outline:2px solid var(--lime);outline-offset:-2px;border-radius:20px}
+.qi{flex:none;width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;transition:background .4s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.qi svg{width:21px;height:21px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.qa.open .qi{background:var(--lime);transform:rotate(-8deg) scale(1.08)}.qa.open .qi svg{stroke:#121212}
+.qt{flex:1;min-width:0}
+.qx{flex:none;width:28px;height:28px;border-radius:50%;background:var(--panel2);position:relative;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s}
+.qx::before,.qx::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--lime);border-radius:2px;transition:transform .4s}
+.qx::after{transform:rotate(90deg)}
+.qa.open .qx{transform:rotate(180deg);background:#2b3318}.qa.open .qx::after{transform:rotate(0)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}
+.qa.open .a{grid-template-rows:1fr}
+.ai{overflow:hidden;min-height:0;color:var(--mute);display:grid;gap:8px;padding:0 18px 0 66px}
+.ai p{opacity:0;translate:0 10px;transition:opacity .4s,translate .5s cubic-bezier(.16,1,.3,1)}
+.qa.open .ai{padding-bottom:18px}
+.qa.open .ai p{opacity:1;translate:0 0}.qa.open .ai p:nth-child(2){transition-delay:.12s}.qa.open .ai p:nth-child(3){transition-delay:.24s}
+.ai b{color:var(--ink)}
+@media(max-width:520px){.ai{padding-left:18px}.q{font-size:16px}}
+.askme{margin-top:22px;display:flex;gap:16px;align-items:center;padding:18px;border-radius:24px;background:linear-gradient(135deg,#1d2410,#141611);border:1px solid #3d4a1a}
+.askme h3{font-size:20px}.askme p{color:var(--mute);margin-top:4px}
+.askl{width:72px;flex:none;animation:bob 3s ease-in-out infinite}
+.dots3{display:inline-flex;gap:5px;margin-top:10px;padding:8px 12px;border-radius:14px;background:var(--panel2)}
+.dots3 i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:dot3 1.2s ease-in-out infinite}.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes dot3{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+/* sticker wall */
+.swall{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 3%;align-items:center;padding:22px 14px;border-radius:28px;background:radial-gradient(circle at 50% 40%,#1b2210,#121411 70%);border:1px solid var(--line)}
+.sk2{flex:0 0 21%}.sk2.w2{flex-basis:45%}
+@media(min-width:760px){.swall{gap:18px 2.4%;padding:30px}.sk2{flex-basis:11.5%}.sk2.w2{flex-basis:22%}}
+.sk2{position:relative;display:block;width:100%;max-width:120px;cursor:pointer;rotate:var(--r);opacity:0;scale:.2;transition:opacity .35s calc(var(--i)*70ms),scale .7s cubic-bezier(.34,1.7,.5,1) calc(var(--i)*70ms),rotate .5s cubic-bezier(.34,1.56,.64,1),translate .5s cubic-bezier(.34,1.56,.64,1),filter .4s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));-webkit-tap-highlight-color:transparent}
+.sk2.w2{max-width:220px}
+.swall.in .sk2{opacity:1;scale:1}
+.sk2 img{display:block;width:100%;height:auto;animation:sfloat 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+@keyframes sfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sk2 .peel{position:absolute;right:6%;bottom:6%;width:0;height:0;border-radius:0 0 8px 0;background:linear-gradient(135deg,rgba(255,255,255,0) 50%,#e9e9e9 50%,#bdbdbd);box-shadow:-2px -2px 4px rgba(0,0,0,.25);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1)}
+.sk2.lift{rotate:0deg;translate:0 -10px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(182,242,58,.35));z-index:2}
+.swall.in .sk2.lift{scale:1.12}
+.sk2.lift .peel{width:22%;height:22%}
+.peelflow{list-style:none;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px;padding:0}
+.peelflow li{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;animation:pf 4.5s infinite;font-size:14.5px}
+.peelflow li:nth-child(2){animation-delay:1.5s}.peelflow li:nth-child(3){animation-delay:3s}
+.peelflow b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--lime);font-size:13px}
+@keyframes pf{0%,30%{color:var(--ink);border-color:var(--lime);box-shadow:0 0 16px rgba(182,242,58,.35)}36%,100%{color:var(--mute);border-color:var(--line);box-shadow:none}}
+#stickers .stshow{margin-top:22px}
+.sheet{position:relative;overflow:hidden}
+.sheet .shine{position:absolute;inset:0 0 34px 0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);background-size:250% 100%;animation:shine 4.5s ease-in-out infinite;pointer-events:none;border-radius:14px}
+@keyframes shine{0%,40%{background-position:130% 0}80%,100%{background-position:-60% 0}}
+/* stickers slap onto the laptop when it scrolls in */
+#lapfig .sk{opacity:0;scale:2.3;transition:opacity .25s,scale .55s cubic-bezier(.34,1.56,.64,1)}
+#lapfig.in .sk{opacity:1;scale:1}
+#lapfig.in .k1{transition-delay:.1s}#lapfig.in .k2{transition-delay:.45s}#lapfig.in .k3{transition-delay:.8s}#lapfig.in .k5{transition-delay:1.15s}#lapfig.in .k4{transition-delay:1.5s}
+.sprice{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-weight:800;color:var(--ink)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,242,58,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(182,242,58,0)}100%{box-shadow:0 0 0 0 rgba(182,242,58,0)}}
+@media(prefers-reduced-motion:reduce){.sk2,#lapfig .sk{opacity:1!important;scale:1!important;transition:none}.sk2 img,.peelflow li,.sheet .shine,.askl,.dots3 i,.pulse{animation:none}.a,.ai p{transition:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-label="Family Time intro">
+ <div class="glyphs" id="glyphs"></div>
+ <div class="term" id="term"></div>
+ <div class="istack">
+  <img class="ilogo" src="a/logo.svg" alt="">
+  <h1 id="iT"></h1>
+  <p id="iS"></p>
+  <div class="bar2"><i></i></div>
+  <div class="pct" id="pct"></div>
+ </div>
+ <button type="button" class="iskip" id="iskip"><span class="mn">Алгасах ›</span><span class="en">Skip ›</span></button>
+</div>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#top"><img src="a/logo.svg" alt=""><span>Family <b>Time</b></span></a>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" data-l="mn" aria-pressed="true">МН</button>
+   <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+ <nav class="chips" aria-label="Sections">
+  <a href="#discover"><span class="mn">Танилцах</span><span class="en">Discover</span></a>
+  <a href="#modes"><span class="mn">Хүүхэд · Эцэг эх</span><span class="en">Kid · Parent</span></a>
+  <a href="#future"><span class="mn">Ирээдүй</span><span class="en">Future plan</span></a>
+  <a href="#stickers"><span class="mn">Наалт</span><span class="en">Stickers</span></a>
+  <a href="#support"><span class="mn">Тусламж · FAQ</span><span class="en">Support · FAQ</span></a>
+  <a href="#team"><span class="mn">Баг</span><span class="en">Team</span></a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="two">
+  <div class="stage" aria-hidden="true">
+   <img class="st s1" src="a/st-15-coins.webp" alt="">
+   <img class="st s2" src="a/st-16-done.webp" alt="">
+   <img class="st s3" src="a/st-08-love.webp" alt="">
+   <img class="st s4" src="a/st-17-unlocked.webp" alt="">
+   <img class="lumo" id="heroLumo" src="a/lumo-happy.svg" alt="">
+  </div>
+  <div>
+   <p class="code" id="hcode">&gt; hello_family()</p>
+   <h1>Family <b>Time</b></h1>
+   <p class="slogan"><span class="mn">Эхлээд ажил, дараа нь тоглоом.</span><small>Work First, Then Play.</small></p>
+   <p class="lead"><span class="mn">Хүүхэд гэрийн ажил хийж зоос цуглуулна, тэр зоосоороо дэлгэцийн цаг авна. Эцэг эх нь алхам бүрийг зөвшөөрнө. Өдөр бүр загнах, маргах шаардлагагүй.</span><span class="en">Kids do chores to earn coins, then spend the coins on screen time. Parents approve every step. No more daily arguments about screens.</span></p>
+   <div class="loop" aria-label="Chores, coins, screen time">
+    <span class="mn">Гэрийн ажил</span><span class="en">Chores</span><em>→</em>
+    <span class="mn">Зоос</span><span class="en">Coins</span><em>→</em>
+    <span class="mn">Дэлгэцийн цаг</span><span class="en">Screen time</span>
+   </div>
+   <div class="cta">
+    <button type="button" class="btn fill" data-demo="parent" data-mn="Эцэг эхийн горимыг нээе!" data-en="Let's open Parent Mode!"><span class="mn">Эцэг эх</span><span class="en">I'm a parent</span></button>
+    <button type="button" class="btn" data-demo="kid" data-mn="Хүүхдийн горим руу явцгаая!" data-en="Off to Kid Mode!"><span class="mn">Хүүхэд</span><span class="en">I'm a kid</span></button>
+   </div>
+   <p class="note"><span class="mn">Товч дээр дарж демог шууд туршаарай. Суулгах шаардлагагүй.</span><span class="en">Tap a button to try the demo right here. Nothing to install.</span></p>
+  </div>
+ </div>
+</section>
+
+<!-- DISCOVER -->
+<section class="band" id="discover"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Family Time-тэй танилцах</span><span class="en">Discover Family Time</span></div>
+ <h2><span class="mn">Гэр бүл бүрт танил асуудал</span><span class="en">A problem every family knows</span></h2>
+ <p class="lead"><span class="mn">Дэлгэцийн цаг бол орой бүрийн маргааны шалтгаан болдог. Family Time энэ маргааныг ойлгомжтой, шударга тоглоом болгоно.</span><span class="en">Screen time turns into an argument every evening. Family Time turns it into a clear, fair game the whole family understands.</span></p>
+ <div class="grid c3">
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+   <h3><span class="mn">Хязгаар учиргүй санагддаг</span><span class="en">Limits feel random</span></h3>
+   <p><span class="mn">Таблетыг яагаад унтраадгийг хүүхэд ойлгодоггүй тул хязгаар бүр маргаан болдог.</span><span class="en">Kids don't see why the tablet goes off, so every limit becomes a fight.</span></p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+   <h3><span class="mn">Эцэг эх цагдаа болчихдог</span><span class="en">Parents become the police</span></h3>
+   <p><span class="mn">Минут тоолж, утас хураах нь бүх гэр бүлийг ядраадаг.</span><span class="en">Counting minutes and taking phones away wears everyone out.</span></p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+   <h3><span class="mn">Гэрийн ажил хоцордог</span><span class="en">Chores get left behind</span></h3>
+   <p><span class="mn">Гэртээ туслах нь шийтгэл мэт санагдаж, зуршил болж чаддаггүй.</span><span class="en">Helping at home feels like punishment and never becomes a habit.</span></p></div>
+ </div>
+
+ </div></section>
+
+<!-- HOW IT WORKS: animated flow -->
+<section class="band how" id="how"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Хэрхэн ажилладаг вэ?</span><span class="en">How it works</span></div>
+ <h2><span class="mn">Даалгавраас дэлгэцийн цаг хүртэл 4 алхам</span><span class="en">From chore to screen time in 4 steps</span></h2>
+ <ol class="flow" id="flow">
+  <li class="rail" aria-hidden="true"><i class="fill" id="fill"></i><span class="rider" id="rider"><img src="a/logo.svg" alt=""><em class="cn">●</em></span></li>
+<li class="fs" style="--n:0"><span class="node">1</span><div class="fcard"><div class="scn s1" aria-hidden="true"><div class="mph"><div class="row r0"></div><div class="row r1"></div><div class="row new"><b>+</b><span class="mn">Ороо засах</span><span class="en">Make bed</span><i>10●</i></div></div></div><div class="ftx"><h3><span class="mn">Эцэг эх даалгавар нэмнэ</span><span class="en">A parent adds a task</span></h3><p><span class="mn">“Ороо засах” шиг бэлэн даалгавар сонгох эсвэл өөрөө бичээд хэдэн зоос өгөхийг тохируулна.</span><span class="en">Pick a ready task like “Make your bed” or write your own, and set how many coins it pays.</span></p></div></div></li>
+<li class="fs" style="--n:1"><span class="node">2</span><div class="fcard"><div class="scn s2" aria-hidden="true"><div class="vf"><img src="a/scene-bed.svg" alt=""><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><span class="flash"></span><span class="rec">● REC</span></div></div><div class="ftx"><h3><span class="mn">Хүүхэд хийгээд зургийг нь авна</span><span class="en">The kid does it and snaps a photo</span></h3><p><span class="mn">Лумог хоёр товшиход даалгаврын горим нээгдэнэ. Зураг эцэг эхэд очно.</span><span class="en">Double-tap Lumo to open task mode. The photo goes to the parent.</span></p></div></div></li>
+<li class="fs" style="--n:2"><span class="node">3</span><div class="fcard"><div class="scn s3" aria-hidden="true"><div class="ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg></div><span class="plus">+10 ●</span><span class="fc fc1">●</span><span class="fc fc2">●</span><span class="fc fc3">●</span></div><div class="ftx"><h3><span class="mn">Эцэг эх шалгаж батална</span><span class="en">The parent checks and approves</span></h3><p><span class="mn">Нэг товшоод зоос орно. “Хараахан биш” гэвэл эелдэг тайлбартай буцаж, хүүхэд дахин оролдоно.</span><span class="en">One tap and the coins arrive. “Not yet” sends it back with a kind note so the kid can try again.</span></p></div></div></li>
+<li class="fs" style="--n:3"><span class="node">4</span><div class="fcard"><div class="scn s4" aria-hidden="true"><span class="drop">●</span><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="bgc"/><circle cx="40" cy="40" r="34" class="fg"/></svg><b>30<small><span class="mn">мин</span><span class="en">min</span></small></b></div><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><div class="ftx"><h3><span class="mn">Зоос дэлгэцийн цаг болно</span><span class="en">Coins become screen time</span></h3><p><span class="mn">Хүүхэд Дэлгүүрээс цаг сонгоно. Эцэг эх зөвшөөрсний дараа л цаг нээгдэнэ.</span><span class="en">The kid picks time in the Shop. It unlocks only after a parent says yes.</span></p></div></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="story" style="padding-top:0"><div class="wrap">
+
+ <div class="video">
+  <video id="vid" controls playsinline muted loop preload="none" poster="a/lumo-story-poster.jpg" data-mn="Миний түүх! Дуутай үзэхийг зөвлөе." data-en="My story! Turn the sound on.">
+   <source src="a/lumo-story-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+   <source src="a/lumo-story-720.mp4" type="video/mp4">
+  </video>
+ </div>
+ <p class="cap"><span class="mn">Лумогийн түүх, 1 минут. Дуутай үзэх бол дууны товчийг дараарай.</span><span class="en">Lumo's story, about 1 minute. Tap the speaker icon for music.</span></p>
+
+ <div class="split" style="margin-top:56px">
+  <div>
+   <div class="kick"><i></i><span class="mn">Даалгаврын найз</span><span class="en">Your task buddy</span></div>
+   <h2><span class="mn">Сайн уу, би Лумо!</span><span class="en">Hi, I'm Lumo!</span></h2>
+   <p class="lead"><span class="mn">Лумо өнөөдрийн даалгаврыг хэлж, зоосыг чинь тоолж, сэтгэл санаагаа илэрхийлнэ. Цуглуулсан зоосоороо Лумод малгай, хувцас, наадмын хувцас авч өмсгөж болно.</span><span class="en">Lumo tells you today's tasks, counts your coins and shows how the day is going. Spend coins on hats, clothes and Naadam outfits to dress Lumo up.</span></p>
+  </div>
+  <div class="dress">
+   <figure data-mn="Энэ бол энгийн би." data-en="This is plain me."><img src="a/lumo-happy.svg" alt=""><span class="mn">Энгийн</span><span class="en">Plain</span></figure>
+   <figure data-mn="Титэм надад зохиж байна уу?" data-en="Does the crown suit me?"><img src="a/lumo-crown.svg" alt=""><span class="mn">Титэм</span><span class="en">Crown</span></figure>
+   <figure data-mn="Кепктэй би их сайхан!" data-en="I look cool in a cap!"><img src="a/lumo-cap.svg" alt=""><span class="mn">Кепк</span><span class="en">Cap</span></figure>
+   <figure data-mn="Абракадабра! Зоосоор авсан шүү." data-en="Abracadabra! Bought with coins."><img src="a/lumo-wizard.svg" alt=""><span class="mn">Илбэчин</span><span class="en">Wizard</span></figure>
+  </div>
+ </div>
+</div></section>
+
+<!-- MODES: kids left, parents right -->
+<section class="band mode" id="modes"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Демо туршаад үз</span><span class="en">Try the demo</span></div>
+ <h2><span class="mn">Хүүхэд ба эцэг эх, нэг апп</span><span class="en">Kids and parents, one app</span></h2>
+ <p class="lead"><span class="mn">Хоёр горимыг хажуу хажууд нь харьцуулаад, утсан дээр дарж өөрийн нэрээр туршаарай.</span><span class="en">See both modes side by side, then tap a phone to try it with your own name.</span></p>
+ <div class="duo">
+  <div class="col kidcol" id="kid">
+   <div class="kick"><i></i><span class="mn">Хүүхдийн горим</span><span class="en">Kid Mode</span></div>
+   <h3 class="ch"><span class="mn">Ажлаа хий, цагаа ол</span><span class="en">Do the job, earn the time</span></h3>
+  <button type="button" class="phone" data-demo="kid" aria-label="Open Kid Mode demo" data-mn="Намайг хоёр товшвол даалгавар гарна!" data-en="Double-tap me in there for tasks!">
+   <img class="mn" src="a/shot-kid-mn.webp" alt=""><img class="en" src="a/shot-kid-en.webp" alt="">
+   <span class="play"><span class="mn">▶ Хүүхдээр туршаад үз</span><span class="en">▶ Try as a kid</span></span>
+  </button>
+   <p class="cl"><span class="mn">Хүүхэд өнөөдрийн даалгавраа Лумогоос харж, хийснээ зургаар илгээнэ. Зоос цуглуулаад дэлгэцийн цаг эсвэл Лумогийн хувцас авна.</span><span class="en">Kids see today's tasks from Lumo and send a photo when a task is done. Collect coins, then buy screen time or outfits for Lumo.</span></p>
+  <div class="price" aria-label="Sample screen time prices" data-mn="60 зоос = 1 цаг. Жишээ үнэ шүү." data-en="60 coins = 1 hour. Sample price!">
+   <span>15 <span class="mn">мин</span><span class="en">min</span> · <i>20 ●</i></span>
+   <span>30 <span class="mn">мин</span><span class="en">min</span> · <i>35 ●</i></span>
+   <span>60 <span class="mn">мин</span><span class="en">min</span> · <i>60 ●</i></span>
+  </div>
+  <p class="note"><span class="mn">Үнэ нь жишээ. Эцсийн үнэ хараахан тогтоогдоогүй.</span><span class="en">Sample prices. Final prices are not set yet.</span></p>
+  <ul class="try" aria-label="What to try">
+   <li><span class="n">1</span><span class="t"><b class="mn">Лумог хоёр товш.</b><b class="en">Double-tap Lumo.</b> <span class="mn">Өнөөдрийн даалгаврын жагсаалт нээгдэнэ.</span><span class="en">Today's task list opens.</span></span></li>
+   <li><span class="n">2</span><span class="t"><b class="mn">Даалгавар хийгээд “зураг” ав.</b><b class="en">Do a task and “take a photo”.</b> <span class="mn">Демод зураг автоматаар орно.</span><span class="en">The demo fills in a sample photo.</span></span></li>
+   <li><span class="n">3</span><span class="t"><b class="mn">Дэлгүүр рүү ор.</b><b class="en">Open the Shop.</b> <span class="mn">Лумод малгай өмсгөх эсвэл цаг сонгох.</span><span class="en">Dress Lumo in a hat or pick screen time.</span></span></li>
+  </ul>
+  </div>
+  <div class="col parcol" id="parent">
+   <div class="kick"><i></i><span class="mn">Эцэг эхийн горим</span><span class="en">Parent Mode</span></div>
+   <h3 class="ch"><span class="mn">Шийдвэрийг та гаргана</span><span class="en">You stay in charge</span></h3>
+  <button type="button" class="phone" data-demo="parent" aria-label="Open Parent Mode demo" data-mn="Дараад өөрийн нэрээр туршаарай!" data-en="Tap and try it with your own name!">
+   <img class="mn" src="a/shot-parent-mn.webp" alt=""><img class="en" src="a/shot-parent-en.webp" alt="">
+   <span class="play"><span class="mn">▶ Эцэг эхээр туршаад үз</span><span class="en">▶ Try as a parent</span></span>
+  </button>
+   <p class="cl"><span class="mn">Даалгавар нэмэх, зураг шалгах, дэлгэцийн цаг зөвшөөрөх бүгд нэг дэлгэц дээр. Хүүхэд бүрийн өнөөдрийн явцыг шууд харна.</span><span class="en">Add tasks, check photos and approve screen time from one screen. See each child's progress for today at a glance.</span></p>
+  <div class="feat" data-mn="Даалгавар, зураг, хязгаар, групп: бүгд нэг дор." data-en="Tasks, photos, limits, family: all in one place.">
+   <div><span class="mn">Даалгавар, зоос</span><span class="en">Tasks and coins</span><small><span class="mn">Даалгавар бүр 5–20 зоос, үнийг та тогтооно</span><span class="en">5–20 coins a task, you set the price</span></small></div>
+   <div><span class="mn">Зургаар батлах</span><span class="en">Photo check</span><small><span class="mn">Нэг товшоод батална</span><span class="en">Approve in one tap</span></small></div>
+   <div><span class="mn">Хязгаар, унтах цаг</span><span class="en">Limits and bedtime</span><small><span class="mn">Апп бүрийн хязгаар, түр зогсоох</span><span class="en">Per-app limits and a pause button</span></small></div>
+   <div><span class="mn">Гэр бүлийн групп</span><span class="en">Family group</span><small><span class="mn">Ээж, аав хоёулаа админ байж болно</span><span class="en">Mom and dad can both be admins</span></small></div>
+  </div>
+  <ul class="try" aria-label="What to try">
+   <li><span class="n">1</span><span class="t"><b class="mn">“Шалгах” дээр дараарай.</b><b class="en">Tap “Review”.</b> <span class="mn">Хүүхдийн илгээсэн зургийг батлах эсвэл буцаах.</span><span class="en">Approve or send back a photo a kid sent.</span></span></li>
+   <li><span class="n">2</span><span class="t"><b class="mn">“Даалгавар нэмэх”.</b><b class="en">“Add task”.</b> <span class="mn">Шинэ даалгавар бичээд зоосыг нь сонго.</span><span class="en">Write a new task and choose its coins.</span></span></li>
+   <li><span class="n">3</span><span class="t"><b class="mn">Хүүхдийн карт дээр дар.</b><b class="en">Open a kid's card.</b> <span class="mn">Дэлгэцийн цаг, хязгаар, унтах цагийг үз.</span><span class="en">See screen time, limits and bedtime.</span></span></li>
+  </ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- TRUST -->
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="card trust" id="safety" data-mn="Танихгүй хүн байхгүй. Санаа зоволтгүй!" data-en="No strangers here. Don't worry!">
+  <div class="kick"><i></i><span class="mn">Аюулгүй, гэр бүлд ээлтэй</span><span class="en">Safe and family-friendly</span></div>
+  <div class="grid c3" style="margin-top:8px">
+   <div><h3><span class="mn">Танихгүй хүн байхгүй</span><span class="en">No strangers</span></h3><p class="lead" style="margin-top:6px;font-size:16px"><span class="mn">Гэр бүлдээ зөвхөн хувийн код эсвэл QR-аар нэгдэнэ. Нэрээр хайх, чат байхгүй.</span><span class="en">Family members join only by personal code or QR. No name search, no chat.</span></p></div>
+   <div><h3><span class="mn">Эцэг эх удирдана</span><span class="en">Parents decide</span></h3><p class="lead" style="margin-top:6px;font-size:16px"><span class="mn">Дүрэм, хязгаарыг зөвхөн админ эцэг эх өөрчилнө. Хүүхэд хэзээ ч админ болохгүй.</span><span class="en">Only admin parents change rules and limits. A child account is never an admin.</span></p></div>
+   <div><h3><span class="mn">Зураг устна</span><span class="en">Photos don't pile up</span></h3><p class="lead" style="margin-top:6px;font-size:16px"><span class="mn">Даалгаврын зураг 7 хоногийн дараа устна. 13-аас доош насны хүүхдийг эцэг эх нь холбоно.</span><span class="en">Task photos are deleted after 7 days. Kids under 13 are connected by a parent.</span></p></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- FUTURE -->
+<section class="band" id="future"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Ирээдүйн төлөвлөгөө</span><span class="en">Future plan</span></div>
+ <h2><span class="mn">Демогоос жинхэнэ апп хүртэл</span><span class="en">From demo to the real app</span></h2>
+ <ol class="tl">
+  <li class="now" data-mn="Бид энд байна! Демо бэлэн." data-en="We are here! The demo is ready."><span class="dot">✓</span><div><small><span class="mn">Одоо · хийгдсэн</span><span class="en">Now · done</span></small><h3><span class="mn">Демо хувилбар</span><span class="en">Demo version</span></h3><p><span class="mn">Эцэг эх, хүүхдийн горимыг утсаараа товшиж үзэх загвар. Та яг одоо үзэж байна.</span><span class="en">A clickable model of Parent and Kid Mode you can try on your phone. You're looking at it now.</span></p></div></li>
+  <li data-mn="Дараа нь би жинхэнэ утсанд амьдарна!" data-en="Next I'll live on real phones!"><span class="dot">2</span><div><small><span class="mn">Дараагийн алхам · огноо шийдэгдээгүй</span><span class="en">Next · date not decided yet</span></small><h3><span class="mn">Жинхэнэ апп</span><span class="en">Real app</span></h3><p><span class="mn">Даалгавар, зоос, зөвшөөрөл, дэлгэцийн цагийн хязгаар жинхэнээр ажилладаг апп. Цөөн гэр бүлээр туршиж сайжруулна.</span><span class="en">An app where tasks, coins, approvals and screen time limits really work. We'll test it with a few families and improve it.</span></p></div></li>
+  <li data-mn="Тэгээд бүх гэр бүлд хүрнэ!" data-en="Then every family can get me!"><span class="dot">3</span><div><small><span class="mn">Дараа нь · огноо шийдэгдээгүй</span><span class="en">Later · date not decided yet</span></small><h3><span class="mn">Нээлт</span><span class="en">Launch</span></h3><p><span class="mn">App Store, Google Play-д гаргаж, бүх гэр бүл татаж авах боломжтой болно.</span><span class="en">Release on the App Store and Google Play so every family can download it.</span></p></div></li>
+ </ol>
+</div></section>
+
+<!-- STICKERS -->
+<section class="band" id="stickers" data-mn="Наалт авбал намайг дэмжиж байгаа хэрэг!" data-en="Buying a sticker helps me grow!"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Биднийг дэмжээрэй · Наалт</span><span class="en">Support us · Stickers</span></div>
+ <h2><span class="mn">Лумогийн наалтын багц</span><span class="en">The Lumo sticker pack</span></h2>
+ <p class="lead"><span class="mn">Лумогийн сэтгэл хөдлөл, зоос, “Work First, Then Play.” уриатай нэг стандарт багц. Наалт дээр дарж хуулж үзээрэй!</span><span class="en">One standard pack: Lumo's moods, coins and the “Work First, Then Play.” slogan. Tap a sticker to peel it!</span></p>
+ <div class="swall" id="swall">
+   <span class="sk2 w2" style="--r:-6deg;--i:0"><img src="a/st-01-slogan.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:8deg;--i:1"><img src="a/st-04-happy.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-9deg;--i:2"><img src="a/st-08-love.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:5deg;--i:3"><img src="a/st-15-coins.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-4deg;--i:4"><img src="a/st-07-wow.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:10deg;--i:5"><img src="a/st-14-badge.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 w2" style="--r:3deg;--i:6"><img src="a/st-02-banner.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-7deg;--i:7"><img src="a/st-10-lol.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:6deg;--i:8"><img src="a/st-16-done.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-10deg;--i:9"><img src="a/st-12-hello.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:7deg;--i:10"><img src="a/st-17-unlocked.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-5deg;--i:11"><img src="a/st-11-proud.webp" alt="" loading="lazy"><i class="peel"></i></span>
+ </div>
+ <ol class="peelflow" id="peelflow">
+  <li><b>1</b><span class="mn">Лангуунаас ав</span><span class="en">Get a sheet</span></li>
+  <li><b>2</b><span class="mn">Хуулж ав</span><span class="en">Peel it</span></li>
+  <li><b>3</b><span class="mn">Хүссэн газраа наа</span><span class="en">Stick it anywhere</span></li>
+ </ol>
+ <div class="stshow">
+  <figure class="sheet tilt"><img src="a/pack1.webp" alt="Lumo sticker sheet" loading="lazy"><i class="shine"></i><figcaption><span class="mn">Наалтын дизайн</span><span class="en">Sticker design</span></figcaption></figure>
+  <figure class="lapfig" id="lapfig" data-mn="Зөөврийн компьютер дээр наавал ийм харагдана!" data-en="This is how I look on a laptop!">
+   <div class="laptop tilt" aria-hidden="true">
+    <div class="lid">
+     <img class="lg" src="a/logo.svg" alt="">
+     <img class="sk k1" src="a/st-01-slogan.webp" alt=""><img class="sk k2" src="a/st-08-love.webp" alt="">
+     <img class="sk k3" src="a/st-15-coins.webp" alt=""><img class="sk k4" src="a/st-17-unlocked.webp" alt=""><img class="sk k5" src="a/st-16-done.webp" alt="">
+    </div>
+    <div class="base"></div>
+   </div>
+   <figcaption><span class="mn">Жишээ: зөөврийн компьютер дээр</span><span class="en">Example: on a laptop</span></figcaption>
+  </figure>
+ </div>
+ <p class="sprice"><span class="pulse"></span><span class="mn">Үнийг лангуун дээрээс асуугаарай.</span><span class="en">Ask at the booth for the price.</span></p>
+</div></section>
+
+<!-- SUPPORT -->
+<section class="band mode" id="support" data-mn="Асуулт байна уу? Энд хариулт бий." data-en="Questions? Answers are here."><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Тусламж · Түгээмэл асуулт</span><span class="en">Support · FAQ</span></div>
+ <h2><span class="mn">Илүү ихийг мэдэх</span><span class="en">Understand and learn more</span></h2>
+ <div class="qcats" id="qcats" role="tablist">
+  <button type="button" class="on" data-c="all"><span class="mn">Бүгд</span><span class="en">All</span></button>
+  <button type="button" data-c="coins"><span class="mn">Зоос</span><span class="en">Coins</span></button>
+  <button type="button" data-c="safe"><span class="mn">Аюулгүй</span><span class="en">Safety</span></button>
+  <button type="button" data-c="parent"><span class="mn">Эцэг эх</span><span class="en">Parents</span></button>
+  <button type="button" data-c="app"><span class="mn">Апп · Демо</span><span class="en">App · Demo</span></button>
+ </div>
+ <div class="faq" id="faq">
+  <div class="qa" data-cat="coins" data-mn="Ажил хийвэл зоос, зоосоор цаг!" data-en="Do jobs, get coins, buy time!">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3"/></svg></span><span class="qt"><span class="mn">Зоос хэрхэн ажилладаг вэ?</span><span class="en">How do coins work?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Эцэг эх даалгавар бүрд <b>5–20 зоос</b> оноож өгнө (өөрийн даалгаварт 5–100). Хүүхэд хийснийхээ зургийг илгээж, эцэг эх батлахад зоос орно.</span><span class="en">Parents give each task <b>5–20 coins</b> (5–100 for custom tasks). The kid sends a photo, and the coins arrive when a parent approves.</span></p>
+   <p><span class="mn">Зоосоор дэлгэцийн цаг авна: жишээ нь 15 мин = 20, 30 мин = 35, 60 мин = 60 зоос. Эцэг эх “үгүй” гэвэл зоос буцаж орно.</span><span class="en">Coins buy screen time, for example 15 min = 20, 30 min = 35, 60 min = 60 coins. If a parent says no, the coins go back.</span></p>
+   <p><span class="tbd"><span class="mn">Шийдэгдээгүй</span><span class="en">To be decided</span></span><span class="mn">Эцсийн үнэ, өдрийн дээд хязгаар, үнэгүй үндсэн цаг байх эсэхийг одоо шийдэж байна.</span><span class="en">Final prices, daily caps and whether there is free base time are still being decided.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="safe" data-mn="Танихгүй хүн надтай уулзахгүй!" data-en="No strangers can find me!">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="qt"><span class="mn">Хүүхдэд аюулгүй юу?</span><span class="en">Is it safe for kids?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Тийм. Гэр бүлд зөвхөн хувийн код (FT-xxxx) эсвэл QR-аар нэгдэнэ. Нэрээр хайх, танихгүй хүнтэй чатлах боломжгүй. Код солих, гишүүн хасах боломжтой.</span><span class="en">Yes. People join a family only with a personal code (FT-xxxx) or QR. There is no name search and no chat with strangers. Codes can be refreshed and members removed.</span></p>
+   <p><span class="mn">Хүүхдийн дэлгэцийн цагийг зөвхөн админ эцэг эх харна. Даалгаврын зураг 7 хоногийн дараа устна.</span><span class="en">Only admin parents see a child's screen time. Task photos are deleted after 7 days.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="parent" data-mn="Дүрмийг эцэг эх л тогтооно." data-en="Only parents set the rules.">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2 1-4 3-4s3 1.6 3 4"/></svg></span><span class="qt"><span class="mn">Эцэг эх дүрмийг яаж тохируулах вэ?</span><span class="en">How do parents set the rules?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Даалгавар нэмж зоосыг нь тогтооно, апп бүрийн өдрийн хязгаар, унтах цаг тавьж, хэрэгтэй үед “түр зогсоох” товч дарна. Дэлгэцийн цагийн хүсэлт бүрийг эцэг эх зөвшөөрнө.</span><span class="en">Add tasks and set their coins, set daily per-app limits and bedtime, and press “pause” when needed. Parents approve every screen time request.</span></p>
+   <p><span class="mn">Группийг үүсгэсэн эцэг эх ахлах админ болж, бусад том хүнийг админ болгож чадна. Аль ч том хүн даалгавар нэмж, зураг шалгана.</span><span class="en">The parent who creates the family is the main admin and can make other adults admins. Any adult can add tasks and check photos.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="app" data-mn="Android, iPhone хоёулаа!" data-en="Android and iPhone, both!">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="qt"><span class="mn">Ямар төхөөрөмж дээр ажиллах вэ?</span><span class="en">Which devices will it work on?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Android утас болон iPhone дээр App Store, Google Play-ээр гаргахаар төлөвлөж байна. Апп бүхэлдээ монгол, англи хэл дээр.</span><span class="en">We plan to release it for Android and iPhone through Google Play and the App Store. The whole app is in Mongolian and English.</span></p>
+   <p><span class="tbd"><span class="mn">Хөгжүүлж байна</span><span class="en">In progress</span></span><span class="mn">Дэлгэцийг жинхэнээр түгжих хэсгийг хөгжүүлж байна. Гарах огноо, дэмжих хувилбарууд хараахан тодорхойгүй.</span><span class="en">Real screen locking is still being built. Release date and supported versions are not set yet.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="app" data-mn="Үнэ одоохондоо шийдэгдээгүй." data-en="The price isn't decided yet.">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="qt"><span class="mn">Үнэгүй юу?</span><span class="en">Is it free?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="tbd"><span class="mn">Шийдэгдээгүй</span><span class="en">To be decided</span></span><span class="mn">Аппын үнийг хараахан шийдээгүй байна. Доорх демо бол бүрэн үнэгүй.</span><span class="en">App pricing has not been decided yet. The demo on this page is completely free.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="app" data-mn="Энэ демо бол миний бэлтгэл!" data-en="This demo is my rehearsal!">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="qt"><span class="mn">Энэ демо юу вэ?</span><span class="en">What is this demo?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Энэ бол аппын товшиж үзэх загвар. Бүх мэдээлэл жишээ, юу ч хадгалагдахгүй, жинхэнэ утас түгжигдэхгүй, бүртгэл шаардлагагүй. Камер ашиглахгүй, зураг авах алхамд жишээ зураг харагдана.</span><span class="en">It is a clickable model of the app. All data is sample data, nothing is saved, no real phone gets locked and no account is needed. It does not use your camera: the photo step shows a sample picture.</span></p>
+   <p><span class="mn">Демо бүрэн дуусаагүй тул зарим товч ажиллахгүй байж магадгүй.</span><span class="en">The demo is not fully finished, so a few buttons may not do anything yet.</span></p></div></div>
+  </div>
+  <div class="qa" data-cat="parent" data-mn="Сургуулийн насны хүүхдэд!" data-en="For school-age kids!">
+   <button type="button" class="q" aria-expanded="false"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2 1-4 3-4s3 1.6 3 4"/></svg></span><span class="qt"><span class="mn">Хэдэн настай хүүхдэд тохирох вэ?</span><span class="en">What age is it for?</span></span><span class="qx" aria-hidden="true"></span></button>
+   <div class="a"><div class="ai"><p><span class="mn">Сургуулийн насны хүүхэдтэй гэр бүлд зориулсан. 13-аас доош насны хүүхэд эцэг эх нь холбож өгсний дараа гэр бүлд нэгдэнэ.</span><span class="en">It is made for families with school-age children. Kids under 13 join a family after a parent connects them.</span></p></div></div>
+  </div>
+ </div>
+ <div class="askme" data-mn="Лангуун дээр ирээрэй, би хүлээж байна!" data-en="Come to the booth, I'm waiting!">
+  <img src="a/lumo-curious.svg" alt="" class="askl">
+  <div>
+   <h3><span class="mn">Асуулт үлдсэн үү?</span><span class="en">Still have a question?</span></h3>
+   <p><span class="mn">Лангуун дээр манай баг, багштай шууд уулзаж асуугаарай.</span><span class="en">Ask our team and teacher in person at the booth.</span></p>
+   <div class="dots3" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- FUTURE PLAN is inserted before support -->
+<section class="band mode" id="team"><div class="wrap">
+ <div class="kick"><i></i><span class="mn">Манай баг</span><span class="en">Our team</span></div>
+ <h2><span class="mn">Лумогийн ард байгаа хүмүүс</span><span class="en">The people behind Lumo</span></h2>
+ <p class="lead"><span class="mn">Манай гэрт ч дэлгэцийн цагаас болж маргаан гардаг байсан. Тиймээс бид Family Time-ийг хийж байна.</span><span class="en">We had screen time arguments at home too. That's why we're building Family Time.</span></p>
+ <div class="people">
+  <div class="pcard" data-mn="Бидний багш, зөвлөгч." data-en="Our teacher and mentor."><img src="a/teacher.jpg" alt=""><b><span class="mn">Багш</span><span class="en">Teacher</span></b><small><span class="mn">Програмчлалын багш · Зөвлөгч</span><span class="en">Programming teacher · Mentor</span></small><p><span class="mn">Багийг удирдан чиглүүлж, аппыг хөгжүүлэхэд зөвлөгөө өгдөг.</span><span class="en">Guides the team and advises on building the app.</span></p></div>
+  <div class="pcard" data-mn="Манай ахлагч! Төслийг удирддаг." data-en="Our leader! Runs the project."><img src="a/ceo.jpg" alt=""><b>М.Ууганжаргал</b><small><span class="mn">Үүсгэн байгуулагч · Гүйцэтгэх захирал (CEO) · 10-2</span><span class="en">Founder · CEO · class 10-2</span></small><p><span class="mn">Төслийг удирдаж, зорилго тавьж, гол шийдвэрийг гаргадаг.</span><span class="en">Leads the project, sets the goals and makes the key decisions.</span></p></div>
+  <div class="pcard" data-mn="Намайг зурсан хүн! Баярлалаа." data-en="She drew me! Thank you."><img src="a/uiux.jpg" alt=""><b>Х.Эгшиглэн</b><small><span class="mn">UI/UX дизайнер · 10-2</span><span class="en">UI/UX designer · class 10-2</span></small><p><span class="mn">Аппын төрхийг зурж, хүүхэд, эцэг эхэд хэрэглэхэд хялбар болгодог.</span><span class="en">Designs how the app looks and makes it easy for kids and parents.</span></p></div>
+ </div>
+ <div class="stores"><span>App Store · <span class="mn">тун удахгүй</span><span class="en">coming soon</span></span><span>Google Play · <span class="mn">тун удахгүй</span><span class="en">coming soon</span></span></div>
+ <p class="note"><span class="mn">Санал, асуулт байвал лангуун дээр бидэнтэй уулзаарай.</span><span class="en">Questions or ideas? Come and talk to us at the booth.</span></p>
+</div></section>
+</main>
+
+<footer>
+ <img src="a/lumo-proud.svg" alt="">
+ <b>Family Time</b>
+ <p><span class="mn">Эхлээд ажил, дараа нь тоглоом.</span> Work First, Then Play.</p>
+</footer>
+
+<div class="sheetbg" id="nm" role="dialog" aria-modal="true" aria-labelledby="nmT">
+ <form class="namebox" id="nmF">
+  <img src="a/lumo-curious.svg" alt="">
+  <h3 id="nmT"><span class="mn">Чамайг хэн гэдэг вэ?</span><span class="en">What's your name?</span></h3>
+  <p class="note" id="nmS"></p>
+  <input id="nmI" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="go" aria-labelledby="nmT">
+  <div class="quick" id="nmQ"></div>
+  <button class="btn fill" type="submit"><span class="mn">Эхлэх</span><span class="en">Start</span></button>
+  <button class="skip" type="button" id="nmX"><span class="mn">Нэргүйгээр үзэх</span><span class="en">Skip</span></button>
+ </form>
+</div>
+
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="buddy" id="buddy" aria-live="polite">
+ <div class="bub" id="bub"></div>
+ <button type="button" class="bl" id="bl" aria-label="Lumo: tap for tips, drag to move"><svg viewBox="0 -8 240 266" aria-hidden="true"><ellipse cx="120" cy="252" rx="62" ry="5" fill="#000" opacity=".45"/>
+<g id="bBody"><g id="bLegL"><rect x="86" y="228" width="24" height="22" rx="9" fill="#8A9078"/></g><g id="bLegR"><rect x="130" y="228" width="24" height="22" rx="9" fill="#8A9078"/></g>
+<g stroke="#8A9078" stroke-width="12" stroke-linecap="round" fill="none"><g id="bArmL"><path d="M76 192q-24 6-24 32"/></g><g id="bArmR"><path d="M164 192q24 6 24 32"/></g></g>
+<rect x="76" y="168" width="88" height="66" rx="24" fill="#4A4E42" stroke="#8A9078" stroke-width="3"/><circle cx="120" cy="206" r="9" fill="#B6F23A"/>
+<g id="bHead"><g id="bAnt"><path d="M96 22l24 26 24-26" stroke="#8A9078" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="96" cy="21" r="7" fill="#B6F23A"/><circle cx="144" cy="21" r="7" fill="#B6F23A"/></g>
+<rect x="34" y="46" width="172" height="128" rx="38" fill="#4A4E42" stroke="#9BA389" stroke-width="4"/><rect x="49" y="60" width="142" height="100" rx="26" fill="#0C1306"/>
+<path d="M62 74q10-8 26-8" stroke="#F4F6EF" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g id="bFace"></g>
+<rect x="23" y="92" width="11" height="36" rx="5" fill="#8A9078"/><rect x="206" y="92" width="11" height="36" rx="5" fill="#8A9078"/></g></g></svg></button>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Family Time demo">
+ <div class="box">
+  <div class="ovbar"><div><span id="ovt"></span><small><span class="mn">Демо · жишээ мэдээлэл</span><span class="en">Demo · sample data</span></small></div><button type="button" class="x" id="close"><span class="mn">✕ Хаах</span><span class="en">✕ Close</span></button></div>
+  <iframe id="fr" title="Family Time demo" src="about:blank" allow="camera"></iframe>
+ </div>
+</div>
+
+<script>
+{
+const root=document.documentElement,$=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+ sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}},sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('ft-lang')==='en'?'en':'mn';
+let uname=(store.get('ft-name')||'').slice(0,16);
+const T=(mn,en)=>lang==='mn'?mn:en;
+
+/* ---------- typewriter ---------- */
+const typing=new Set();
+const prepType=el=>{ if(el.dataset.tw)return; el.dataset.tw='1';
+ const nodes=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(!n.nodeValue.trim())continue;nodes.push([n,n.nodeValue])}
+ el.style.minHeight=el.offsetHeight+'px'; nodes.forEach(x=>x[0].nodeValue=''); el._tw=nodes; };
+const visibleNode=n=>{const p=n.parentElement;return !(p.closest('.mn')&&lang!=='mn')&&!(p.closest('.en')&&lang!=='en')};
+const finish=el=>{if(!el._tw)return;el._tw.forEach(x=>x[0].nodeValue=x[1]);el._done=true;const c=el.querySelector('.caret');if(c)c.remove();typing.delete(el);el.style.minHeight=''};
+const typeEl=(el,cps,after)=>new Promise(res=>{
+ if(!el._tw||RM){finish(el);res();return}
+ typing.add(el);
+ el._tw.forEach(x=>{if(!visibleNode(x[0]))x[0].nodeValue=x[1]});
+ const todo=el._tw.filter(x=>visibleNode(x[0]));let i=0,j=0;const caret=document.createElement('span');caret.className='caret';
+ const step=()=>{if(el._done){res();return}
+  if(i>=todo.length){finish(el);res();return}
+  const [node,full]=todo[i];j+=1+(cps>40?1:0);node.nodeValue=full.slice(0,j);
+  node.parentNode.insertBefore(caret,node.nextSibling);
+  if(j>=full.length){i++;j=0}
+  setTimeout(step,1000/cps*(full[j-1]===' '?.6:1)*(0.7+Math.random()*.6));};
+ step();});
+const finishAll=()=>[...typing].forEach(finish);
+
+/* ---------- Lumo buddy: faces, speech ---------- */
+const bub=$('bub'),bl=$('bl'),buddy=$('buddy'),face=$('bFace');
+const G='#B6F23A';
+const FACES={
+ happy:`<rect x="81" y="84" width="18" height="26" rx="9" fill="${G}"/><rect x="141" y="84" width="18" height="26" rx="9" fill="${G}"/><path d="M96 124q24 24 48 0" stroke="${G}" stroke-width="7" stroke-linecap="round" fill="none"/>`,
+ proud:`<path d="M80 102q10-14 20 0M140 102q10-14 20 0" stroke="${G}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M92 120q28 30 56 0z" fill="${G}"/>`,
+ curious:`<rect x="81" y="84" width="18" height="26" rx="9" fill="${G}"/><circle cx="150" cy="97" r="12" fill="${G}"/><path d="M100 132q20-8 40 0" stroke="${G}" stroke-width="7" stroke-linecap="round" fill="none"/>`,
+ wow:`<circle cx="90" cy="96" r="13" fill="${G}"/><circle cx="150" cy="96" r="13" fill="${G}"/><ellipse cx="120" cy="134" rx="12" ry="14" fill="${G}"/>`,
+ dizzy:`<path d="M80 86l20 20M100 86l-20 20M140 86l20 20M160 86l-20 20" stroke="${G}" stroke-width="7" stroke-linecap="round"/><path d="M96 132q8-8 16 0t16 0t16 0" stroke="${G}" stroke-width="6" stroke-linecap="round" fill="none"/>`
+};
+let mood='happy';const setFace=m=>{if(m===mood&&face.innerHTML)return;mood=m;face.innerHTML=FACES[m]||FACES.happy};setFace('happy');
+let hideT=null,hop=0,faceT=null;
+const say=(mn,en,m,ms)=>{const t=T(mn,en);if(!t)return;bub.textContent=t;bub.classList.add('on');hop=1;
+ if(!dragging){setFace(m==='enc'?'happy':(m||'happy'));clearTimeout(faceT);faceT=setTimeout(()=>{if(!dragging)setFace('happy')},ms||4200)}
+ clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove('on'),ms||4200)};
+const hi=()=>uname?uname+', ':'';
+const SEC={
+ discover:['Дэлгэцийн маргаан танил уу? Бид үүнийг шийднэ.','Screen fights sound familiar? We fix that.','curious'],
+ how:['Ердөө 4 алхам: даалгавар, зураг, батлах, цаг!','Just 4 steps: task, photo, approve, time!','happy'],
+ vid:['Миний түүхийг үзээрэй! 1 минут.','Watch my story! It\'s 1 minute.','proud'],
+ parent:['Баруун талд эцэг эхийн горим. Шийдвэрийг эцэг эх гаргана.','On the right: Parent Mode. Parents decide.','happy'],
+ kid:['Зүүн талд хүүхдийн горим. Ажлаа хийвэл зоос!','On the left: Kid Mode. Do jobs, get coins!','proud'],
+ safety:['Танихгүй хүн байхгүй. Санаа зоволтгүй!','No strangers here. Don\'t worry!','happy'],
+ future:['Одоо демо. Дараа нь жинхэнэ апп!','Demo now. The real app is next!','proud'],
+ stickers:['Наалт авбал намайг дэмжиж байгаа хэрэг!','Buying a sticker helps me grow!','proud'],
+ support:['Асуулт байна уу? Энд хариулт бий.','Questions? The answers are here.','curious'],
+ team:['Намайг бүтээсэн хүмүүстэй танилц!','Meet the people who made me!','proud']
+};
+const seen={};
+const so=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=SEC[e.target.id];if(!s)continue;
+ const now=Date.now();if(seen[e.target.id]&&now-seen[e.target.id]<20000)continue;seen[e.target.id]=now;say(s[0],s[1],s[2])}},{rootMargin:'-40% 0px -45% 0px'});
+Object.keys(SEC).forEach(id=>{const el=$(id);if(el)so.observe(el)});
+
+let lastEl=null,lastAt=0;
+const explain=e=>{const el=e.target.closest('[data-mn]');if(!el||el.tagName==='SECTION'||el.closest('#buddy'))return;
+ const now=Date.now();if(el===lastEl&&now-lastAt<2500)return;lastEl=el;lastAt=now;
+ say(el.dataset.mn,el.dataset.en,el.closest('#team,#future')?'proud':'happy')};
+document.addEventListener('click',explain);
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')explain(e)});
+document.addEventListener('focusin',explain);
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)say(hi()+'сайн асуулт байна!',hi()+'good question!','curious')}));
+const TIPS=[['Намайг чирээд хүссэн газраа аваачаарай!','Drag me anywhere you like!'],['Эхлээд ажил, дараа нь тоглоом!','Work First, Then Play!'],['Даалгавар бүр 5–20 зоос.','Each task pays 5–20 coins.'],['Демог өөрийн нэрээр туршаарай!','Try the demo with your own name!'],['Наалт маань лангуун дээр бий!','My stickers are at the booth!']];
+let tip=0;
+
+/* ---------- Lumo buddy: drag + physics ---------- */
+const BW=84,BH=94,M=8;
+let bx=innerWidth-BW-10,by=innerHeight-BH-14,bvx=0,bvy=0,dragging=false,thrown=false,moved=0,offX=0,offY=0,px=0,py=0,lastPx=0,lastPy=0;
+const J={head:[0,0],armL:[0,0],armR:[0,0],legL:[0,0],legR:[0,0],body:[0,0]}; // angle, angular velocity
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const keepIn=()=>{bx=clamp(bx,M,innerWidth-BW-M);by=clamp(by,70,innerHeight-BH-M)};
+bl.addEventListener('pointerdown',e=>{dragging=true;thrown=false;moved=0;bl.setPointerCapture(e.pointerId);bl.classList.add('drag');
+ offX=e.clientX-bx;offY=e.clientY-by;px=lastPx=e.clientX;py=lastPy=e.clientY;bvx=bvy=0;e.preventDefault()});
+bl.addEventListener('pointermove',e=>{if(!dragging)return;px=e.clientX;py=e.clientY;moved+=Math.abs(px-lastPx)+Math.abs(py-lastPy);lastPx=px;lastPy=py;
+ if(moved>8&&mood!=='wow'){setFace('wow');bub.classList.remove('on')}});
+const drop=e=>{if(!dragging)return;dragging=false;bl.classList.remove('drag');
+ if(moved<8){const t=TIPS[tip++%TIPS.length];say(t[0],t[1],tip%2?'proud':'happy');return}
+ thrown=true;const sp=Math.hypot(bvx,bvy);
+ if(sp>28){setFace('dizzy');say('Ой, толгой эргэлээ!','Whoa, I\'m dizzy!','dizzy',2600)}
+ else say('Энд сайхан байна!','I like it here!','happy',2400);
+ store.sset('ft-buddy',JSON.stringify([bx/innerWidth,by/innerHeight]))};
+bl.addEventListener('pointerup',drop);bl.addEventListener('pointercancel',drop);
+bl.addEventListener('keydown',e=>{const d={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];if(d){bvx=d[0]*.3;bvy=d[1]*.3;bx+=d[0];by+=d[1];keepIn();e.preventDefault()}});
+try{const s=JSON.parse(store.sget('ft-buddy')||'null');if(s){bx=s[0]*innerWidth;by=s[1]*innerHeight}}catch(e){}
+keepIn();addEventListener('resize',keepIn);
+const parts={head:$('bHead'),armL:$('bArmL'),armR:$('bArmR'),legL:$('bLegL'),legR:$('bLegR'),body:$('bBody')};
+const PIV={head:'120 172',armL:'76 192',armR:'164 192',legL:'98 230',legR:'142 230',body:'120 250'};
+
+/* ---------- language ---------- */
+const setLang=l=>{finishAll();lang=l;root.dataset.lang=l;root.lang=l;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));store.set('ft-lang',l)};
+setLang(lang);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);say('Одоо монголоор ярья!','Now I speak English!','happy')}));
+
+/* ---------- name sheet + demo overlay ---------- */
+const nm=$('nm'),nmF=$('nmF'),nmI=$('nmI'),nmQ=$('nmQ'),nmS=$('nmS');
+const ov=$('ov'),fr=$('fr'),cl=$('close'),ovt=$('ovt');
+let role='parent',view='',opener=null;
+const QUICK={parent:[['Ээж','Mom'],['Аав','Dad'],['Эмээ','Grandma']],kid:[['Бадрал','Badral'],['Аминсүлд','Aminsuld'],['Бунда','Bunda']]};
+const askName=(r,v,btn)=>{role=r;view=v||'';opener=btn;
+ nmS.textContent=r==='parent'?T('Демо таныг нэрээр тань угтана.','The demo will greet you by name.'):T('Лумо чамайг нэрээр чинь дуудна.','Lumo will call you by your name.');
+ nmI.value=uname;nmI.placeholder=T('Нэрээ бичээрэй','Type your name');
+ nmQ.innerHTML='';QUICK[r].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=T(q[0],q[1]);b.addEventListener('click',()=>{nmI.value=b.textContent;nmI.focus()});nmQ.appendChild(b)});
+ nm.classList.add('open');buddy.classList.add('hide');setTimeout(()=>nmI.focus(),350);pushLayer()};
+let layer=false;const pushLayer=()=>{if(!layer){try{history.pushState({ft:1},'');layer=true}catch(e){}}};
+const popLayer=()=>{if(layer){layer=false;try{history.back()}catch(e){}}};
+addEventListener('popstate',()=>{if(!layer)return;layer=false;if(ov.classList.contains('open'))closeDemo(true);else if(nm.classList.contains('open')){nm.classList.remove('open');buddy.classList.remove('hide')}});
+const openDemo=name=>{nm.classList.remove('open');
+ ovt.textContent=role==='parent'?T('Эцэг эхийн горим','Parent Mode'):T('Хүүхдийн горим','Kid Mode');
+ fr.src='demo.html#'+[role,lang,view||'home'].join('_')+(name?'_'+encodeURIComponent(name.replace(/_/g,' ')):'');
+ ov.classList.add('open');document.body.style.overflow='hidden';buddy.classList.add('hide');cl.focus();pushLayer()};
+nmF.addEventListener('submit',e=>{e.preventDefault();const v=nmI.value.replace(/[<>&"'_]/g,'').trim().slice(0,16);if(v){uname=v;store.set('ft-name',v)}openDemo(v)});
+$('nmX').addEventListener('click',()=>openDemo(''));
+nm.addEventListener('click',e=>{if(e.target===nm){popLayer();nm.classList.remove('open');buddy.classList.remove('hide');if(opener)opener.focus()}});
+const closeDemo=fromBack=>{if(fromBack!==true)popLayer();ov.classList.remove('open');document.body.style.overflow='';fr.src='about:blank';buddy.classList.remove('hide');if(opener)opener.focus();
+ say(uname?uname+', ямар байна? Таалагдсан уу?':'Ямар байна? Таалагдсан уу?',uname?'How was it, '+uname+'?':'How was it? Did you like it?','proud')};
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>askName(b.dataset.demo,b.dataset.view,b)));
+cl.addEventListener('click',()=>closeDemo());
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ov.classList.contains('open'))closeDemo();else if(nm.classList.contains('open')){popLayer();nm.classList.remove('open');buddy.classList.remove('hide')}});
+
+/* ---------- video plays when in view ---------- */
+const vid=$('vid');
+new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}},{threshold:.5}).observe(vid);
+
+/* ---------- section chips ---------- */
+const links=[...document.querySelectorAll('.chips a')];
+const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:RM?'auto':'smooth'})})}},{rootMargin:'-45% 0px -50% 0px'});
+['discover','modes','future','stickers','support','team'].forEach(id=>co.observe($(id)));
+
+/* ---------- reveal + typing on scroll ---------- */
+const heads=[...document.querySelectorAll('main h2')];
+if(!RM){
+ const groups=['.band .kick','.band .lead','.grid>.card','.steps>li','.video','.dress>figure','.feat>div','.try>li','.duo>.col','.tl>li','.faq>.qa','.askme','.peelflow','.stshow>figure','.people>.pcard','.price'];
+ const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+ groups.forEach(sel=>document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;
+  const sib=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*90+'ms');el.classList.add('rv');ro.observe(el)}));
+ heads.forEach(prepType);
+ const to=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){to.unobserve(e.target);typeEl(e.target,34)}},{rootMargin:'0px 0px -12% 0px'});
+ heads.forEach(h=>to.observe(h));
+}
+
+/* ---------- hero typing + intro (plays on every visit, always from the top) ---------- */
+try{history.scrollRestoration='manual'}catch(e){}
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
+const hero=document.querySelector('.hero');
+const heroTexts=[$('hcode'),hero.querySelector('h1'),hero.querySelector('.slogan'),hero.querySelector('.lead')];
+const startHero=async()=>{
+ setTimeout(()=>say(uname?'Сайн уу, '+uname+'! Намайг чирж болно шүү.':'Сайн уу! Би Лумо. Намайг чирж болно шүү!',uname?'Hi, '+uname+'! You can drag me around.':'Hi! I\'m Lumo. You can drag me around!','happy',5200),400);
+ if(RM)return;
+ await typeEl(heroTexts[0],40);await typeEl(heroTexts[1],14);await typeEl(heroTexts[2],32);await typeEl(heroTexts[3],80)};
+const intro=$('intro');
+if(!RM)heroTexts.forEach(prepType);
+let introDone=false;
+const endIntro=()=>{if(introDone)return;introDone=true;scrollTo(0,0);['iT','iS'].forEach(id=>finish($(id)));intro.classList.add('out');buddy.classList.remove('hide');
+ setTimeout(()=>{intro.hidden=true},1100);startHero()};
+if(RM){intro.hidden=true;startHero()}
+else{
+ buddy.classList.add('hide');
+ const g=$('glyphs'),CH=['{','}','</>','01','=>','()',';','[]','10','#','++','&&','0x1F'];
+ for(let k=0;k<26;k++){const s=document.createElement('span');s.textContent=CH[k%CH.length];s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(4+Math.random()*6)+'s';s.style.animationDelay=(-Math.random()*8)+'s';s.style.fontSize=(10+Math.random()*10)+'px';g.appendChild(s)}
+ const term=$('term'),LINES=['> boot family_time --lang '+lang,'  load lumo.svg ......... ok','  coins = 0;  tasks = [];','  rule: work_first(then_play)','> start'];
+ let li=0,ci=0;const tt=()=>{if(introDone)return;if(li>=LINES.length)return;const L=LINES[li];ci+=2;
+  term.innerHTML=LINES.slice(0,li).map(x=>x.replace(/^>/,'<b>&gt;</b>')).join('\n')+(li?'\n':'')+L.slice(0,ci).replace(/^>/,'<b>&gt;</b>')+'<span class="caret"></span>';
+  if(ci>=L.length){li++;ci=0;setTimeout(tt,90)}else setTimeout(tt,14)};
+ tt();
+ const iT=$('iT'),iS=$('iS');iT.innerHTML='Family <b>Time</b>';iS.innerHTML='<span class="mn">// Эхлээд ажил, дараа нь тоглоом.</span><span class="en">// Work First, Then Play.</span>';
+ prepType(iT);prepType(iS);
+ const pct=$('pct');const t0i=performance.now();const pc=()=>{if(introDone)return;const v=Math.min(100,Math.round((performance.now()-t0i)/36));pct.textContent='['+'█'.repeat(v/10|0)+'░'.repeat(10-(v/10|0))+'] '+v+'%';if(v<100)requestAnimationFrame(pc)};pc();
+ setTimeout(async()=>{await typeEl(iT,12);await typeEl(iS,40)},900);
+ setTimeout(endIntro,4000);
+ $('iskip').addEventListener('click',endIntro);intro.addEventListener('click',e=>{if(e.target===intro)endIntro()});
+}
+
+/* ---------- how-it-works flow: glowing rail fills as you scroll, Lumo rides it ---------- */
+const flow=$('flow'),fill=$('fill'),rider=$('rider'),fsteps=[...flow.querySelectorAll('.fs')];
+let flowOn=-1;
+const flowStep=()=>{const r=flow.getBoundingClientRect(),rail=flow.querySelector('.rail');const rr=rail.getBoundingClientRect();
+ const p=Math.max(0,Math.min(1,(innerHeight*.6-rr.top)/rr.height));const px2=p*rr.height;
+ fill.style.height=px2.toFixed(1)+'px';rider.style.transform='translate3d(0,'+px2.toFixed(1)+'px,0) rotate('+(Math.sin(performance.now()/300)*6).toFixed(1)+'deg)';
+ let on=-1;fsteps.forEach((s,k)=>{const nr=s.querySelector('.node').getBoundingClientRect();const hit=nr.top+nr.height/2<=rr.top+px2+4;s.classList.toggle('on',hit);if(hit)on=k});
+ rider.classList.toggle('coin',on===2);
+ if(on!==flowOn&&on>=0){flowOn=on;const M2=[['1. Эцэг эх даалгавар нэмлээ!','1. A parent added a task!'],['2. Чик! Зураг авлаа.','2. Snap! Photo taken.'],['3. Батлагдлаа! +10 зоос.','3. Approved! +10 coins.'],['4. Зоос = дэлгэцийн цаг!','4. Coins = screen time!']][on];say(M2[0],M2[1],on===2?'proud':'happy',2600)}};
+
+/* ---------- soft halftone dot wave background (slow, calm) ---------- */
+const cv=$('waves'),cx=cv.getContext('2d');let CW=0,CH2=0,DPR=1,wdrawn=false;
+const sizeCv=()=>{DPR=Math.min(innerWidth<700?1.25:1.5,devicePixelRatio||1);CW=innerWidth;CH2=innerHeight;cv.width=CW*DPR;cv.height=CH2*DPR;cx.setTransform(DPR,0,0,DPR,0,0);wdrawn=false};
+sizeCv();addEventListener('resize',sizeCv);
+let wlast=0;
+const LOW=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3;
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth}});
+const wavesStep=now=>{if(RM&&wdrawn)return;if(now-wlast<(LOW?50:33))return;wlast=now;wdrawn=true;
+ const t=(RM?0:now)*.00022,sp=scrollY*.0005,phone=CW<700;
+ const NX=LOW?34:phone?46:84,NZ=LOW?22:phone?30:40,XR=7,Z0=1.05,Z1=7.5;
+ const f=Math.max(CW,CH2)*.36,hor=CH2*.24,camH=1.55;
+ cx.clearRect(0,0,CW,CH2);
+ for(let j=NZ-1;j>=0;j--){const v=j/(NZ-1),Z=Z0+(Z1-Z0)*v*v*.6+(Z1-Z0)*v*.4;
+  const zf=1-v;                       // 1 near, 0 far
+  for(let i=0;i<NX;i++){const u=i/(NX-1)*2-1,X=u*XR*(.55+v*.9);
+   const Y=.42*Math.sin(X*.55+t*1.0+Z*.35-sp)+.28*Math.sin(Z*.9-t*.7+sp*.6)+.16*Math.sin((X-Z)*.8+t*.45);
+   const sx=CW/2+X*f/Z,sy=hor+(camH-Y)*f/Z;
+   if(sx<-10||sx>CW+10||sy<-10||sy>CH2+10)continue;
+   const hgt=Math.max(0,Math.min(1,(Y+.8)/1.6));       // 0 trough .. 1 crest
+   const ex=Math.abs(sx/CW*2-1),edge=Math.max(0,1-ex*ex*ex);   // fade to the sides
+   const al=edge*(.12+.55*zf)*(.35+.65*hgt);
+   if(al<.02)continue;
+   const r=Math.max(.45,(f/Z)*.0105*(.45+hgt*.9));
+   cx.globalAlpha=al;cx.fillStyle=hgt>.55?'#b6f23a':'#8d9a86';
+   cx.beginPath();cx.arc(sx,sy,r,0,6.2832);cx.fill()}}
+ cx.globalAlpha=1;
+ // soft dark wash keeps text readable
+ const vg=cx.createLinearGradient(0,0,0,CH2);vg.addColorStop(0,'rgba(8,9,8,.35)');vg.addColorStop(.45,'rgba(8,9,8,.15)');vg.addColorStop(1,'rgba(8,9,8,.05)');cx.fillStyle=vg;cx.fillRect(0,0,CW,CH2)};
+
+/* ---------- neon spotlight: follows mouse, and finger on touch ---------- */
+const spot=$('spot');let sx=innerWidth/2,sy2=innerHeight/2,stx=sx,sty=sy2,touchOff=null;
+const spotTo=(x,y)=>{stx=x;sty=y;spot.classList.add('on')};
+addEventListener('pointermove',e=>{spotTo(e.clientX,e.clientY);if(e.pointerType!=='mouse'){clearTimeout(touchOff);touchOff=setTimeout(()=>spot.classList.remove('on'),900)}},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){sx=e.clientX;sy2=e.clientY;spotTo(e.clientX,e.clientY);clearTimeout(touchOff);touchOff=setTimeout(()=>spot.classList.remove('on'),1100)}},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t){spotTo(t.clientX,t.clientY);clearTimeout(touchOff);touchOff=setTimeout(()=>spot.classList.remove('on'),900)}},{passive:true});
+document.addEventListener('mouseleave',()=>spot.classList.remove('on'));
+const spotStep=dt=>{sx+=(stx-sx)*Math.min(1,.2*dt);sy2+=(sty-sy2)*Math.min(1,.2*dt);spot.style.transform='translate3d('+sx.toFixed(1)+'px,'+sy2.toFixed(1)+'px,0)'};
+
+/* ---------- tilt cards ---------- */
+if(!RM){
+ document.querySelectorAll('.grid>.card,.steps>li,.tl>li>div,.people>.pcard,.duo>.col,.phone,.dress>figure,.feat>div').forEach(el=>el.classList.add('tilt'));
+ const MAX=8;
+ document.querySelectorAll('.tilt').forEach(el=>{
+  let raf=0,ev=null;
+  const apply=()=>{raf=0;const r=el.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+   const m=el.classList.contains('col')||el.classList.contains('stick')?MAX*.45:MAX;
+   el.style.setProperty('--ry',((x-.5)*2*m).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*2*m).toFixed(2)+'deg');
+   el.style.setProperty('--gx',(x*100).toFixed(1)+'%');el.style.setProperty('--gy',(y*100).toFixed(1)+'%')};
+  el.addEventListener('pointermove',e=>{ev=e;el.classList.add('tl-on');if(!raf)raf=requestAnimationFrame(apply)});
+  const reset=()=>{el.classList.remove('tl-on');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')};
+  el.addEventListener('pointerleave',reset);el.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(reset,250)});el.addEventListener('pointercancel',reset);
+ });
+}
+
+/* ---------- v7: FAQ accordion, category filter, sticker wall ---------- */
+(()=>{const faq=$('faq');if(!faq)return;
+ faq.querySelectorAll('.qa').forEach(qa=>{const b=qa.querySelector('.q');b.addEventListener('click',()=>{const op=!qa.classList.contains('open');
+  faq.querySelectorAll('.qa.open').forEach(o=>{if(o!==qa){o.classList.remove('open');o.querySelector('.q').setAttribute('aria-expanded','false')}});
+  qa.classList.toggle('open',op);b.setAttribute('aria-expanded',String(op))})});
+ const cs=$('qcats');cs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  cs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;
+  faq.querySelectorAll('.qa').forEach(q=>{const sh=c==='all'||q.dataset.cat===c;q.classList.toggle('hide',!sh);if(!sh)q.classList.remove('open')})});
+ const w=$('swall'),lf=$('lapfig');
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -15% 0px'});
+ if(RM){w.classList.add('in');lf.classList.add('in')}else{io.observe(w);io.observe(lf)}
+ w.addEventListener('click',e=>{const k=e.target.closest('.sk2');if(!k)return;w.querySelectorAll('.lift').forEach(x=>{if(x!==k)x.classList.remove('lift')});k.classList.toggle('lift');
+  if(k.classList.contains('lift'))say('Хуулаад наачих!','Peel it and stick it!','happy',2200)});
+})();
+
+/* ---------- one animation loop: parallax, buddy spring, limb physics ---------- */
+const stage=hero.querySelector('.stage');
+const sts=[...stage.querySelectorAll('.st')],hl=$('heroLumo'),rates=[-.22,-.32,-.12,-.26];
+let lastY=scrollY,svel=0,sy0=0,syv=0,t0=performance.now();
+const spring=(j,target,k,c,dt)=>{j[1]+=((target-j[0])*k-j[1]*c)*dt;j[0]+=j[1]*dt};
+const loop=now=>{
+ const dt=Math.min(48,now-t0)/16.67;t0=now;
+ const sy=scrollY;svel+=((sy-lastY)/dt-svel)*.18;lastY=sy;
+ if(sy<innerHeight*1.2&&!RM){sts.forEach((s,i)=>s.style.transform='translate3d(0,'+(sy*rates[i]).toFixed(1)+'px,0)');hl.style.transform='translate3d(0,'+(sy*-.08).toFixed(1)+'px,0) scale('+(1-Math.min(sy,400)/4000)+')'}
+ // position
+ if(dragging){const nx=px-offX,ny=py-offY;bvx+=((nx-bx)/dt-bvx)*.5;bvy+=((ny-by)/dt-bvy)*.5;bx=nx;by=ny;keepIn()}
+ else if(thrown){bx+=bvx*dt;by+=bvy*dt;bvx*=Math.pow(.9,dt);bvy*=Math.pow(.9,dt);
+  if(bx<M||bx>innerWidth-BW-M)bvx*=-.5;if(by<70||by>innerHeight-BH-M)bvy*=-.5;keepIn();if(Math.hypot(bvx,bvy)<.2)thrown=false}
+ // scroll makes him float behind a little
+ if(!RM){const tgt=dragging?0:clamp(-svel*2.2,-60,60);syv+=((tgt-sy0)*.06-syv*.22)*dt;sy0+=syv*dt}
+ hop*=Math.pow(.9,dt);
+ const bob=RM?0:Math.sin(now/600)*4-hop*16;
+ buddy.classList.toggle('lft',bx<innerWidth/2-BW/2);
+ buddy.style.transform='translate3d('+bx.toFixed(1)+'px,'+(by+sy0+bob).toFixed(1)+'px,0)';
+ // limbs: they trail behind the motion, faster = bigger swing, then wobble back
+ const vx=dragging||thrown?bvx:svel*.15,vy=dragging||thrown?bvy:svel*.3;
+ const k=.16,c=.28;
+ spring(J.body,clamp(vx*.9,-22,22),k,c,dt);
+ spring(J.head,clamp(-vx*1.6+vy*.3,-34,34),.12,.2,dt);
+ spring(J.armL,clamp(-vx*3.2-vy*2.4,-110,80),.1,.16,dt);
+ spring(J.armR,clamp(-vx*3.2+vy*2.4,-80,110),.1,.16,dt);
+ spring(J.legL,clamp(-vx*2.6+vy*.8,-60,60),.11,.17,dt);
+ spring(J.legR,clamp(-vx*2.6-vy*.8,-60,60),.11,.17,dt);
+ spotStep(dt);flowStep();wavesStep(now);
+ for(const p in parts)parts[p].setAttribute('transform','rotate('+J[p][0].toFixed(2)+' '+PIV[p]+')');
+ requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

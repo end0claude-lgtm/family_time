@@ -363,6 +363,23 @@ header{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env
 @media(hover:hover) and (pointer:fine){.sk2:hover{rotate:0deg;translate:0 -10px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(182,242,58,.35));z-index:2}.swall.in .sk2:hover{scale:1.12}.sk2:hover .peel{width:22%;height:22%}}
 @media(hover:none){.mini:hover{border-color:var(--line)}}
 @media(max-width:350px){h2{font-size:clamp(26px,8.4vw,34px)!important}.qcats button{padding:7px 11px;font-size:13px}.q{font-size:15px;gap:10px;padding:12px}.qi{width:34px;height:34px}.peelflow li{font-size:13px}}
+
+/* v11: Dress-Up Lumo */
+.dressup{overflow:hidden;margin-top:22px;display:grid;gap:18px;align-items:center;padding:20px;border-radius:28px;background:radial-gradient(circle at 30% 40%,#1f2712,#121411 70%);border:1px solid var(--line)}
+@media(min-width:760px){.dressup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:30px}}
+.dstage{position:relative;width:min(300px,74vw);aspect-ratio:230.8/315.1;margin:0 auto}
+.dl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dl.lb{opacity:0;transition:opacity .35s}.dl.lb.on{opacity:1}
+.dl.pc{opacity:0;translate:0 -46px;scale:1.12;rotate:-6deg;transition:opacity .25s,translate .6s cubic-bezier(.34,1.56,.64,1),scale .6s cubic-bezier(.34,1.56,.64,1),rotate .6s cubic-bezier(.34,1.56,.64,1)}
+.dl.pc.on{opacity:1;translate:0 0;scale:1;rotate:0deg}
+.dstage.pop{animation:dpop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dpop{40%{transform:scale(1.04) rotate(1.5deg)}}
+.dside h3{font-size:clamp(22px,5.4vw,28px)}
+.dbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dbtns button{font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.dbtns button.on{background:var(--lime);color:#121212;border-color:var(--lime);box-shadow:0 0 18px rgba(182,242,58,.45);transform:scale(1.05)}
+.dparts{color:var(--mute);margin-top:12px;font-weight:700;min-height:3em}
+@media(prefers-reduced-motion:reduce){.dl.pc{transition:opacity .2s;translate:none;scale:none;rotate:none}.dstage.pop{animation:none}}
 /* v7: animated support / FAQ + sticker wall */
 .qcats{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .qcats button{font:inherit;font-weight:800;font-size:14px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:color .3s,background .3s,border-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
@@ -623,35 +640,60 @@ header{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env
 <!-- STICKERS -->
 <section class="band" id="stickers" data-mn="Наалт авбал намайг дэмжиж байгаа хэрэг!" data-en="Buying a sticker helps me grow!"><div class="wrap">
  <div class="kick"><i></i><span class="mn">Биднийг дэмжээрэй · Наалт</span><span class="en">Support us · Stickers</span></div>
- <h2><span class="mn">Лумогийн наалтын багц</span><span class="en">The Lumo sticker pack</span></h2>
- <p class="lead"><span class="mn">Лумогийн сэтгэл хөдлөл, зоос, “Work First, Then Play.” уриатай нэг стандарт багц. Наалт дээр дарж хуулж үзээрэй!</span><span class="en">One standard pack: Lumo's moods, coins and the “Work First, Then Play.” slogan. Tap a sticker to peel it!</span></p>
+ <h2><span class="mn">Лумог хувцаслах наалт</span><span class="en">The Dress-Up Lumo stickers</span></h2>
+ <p class="lead"><span class="mn">Наадмын цуглуулга: Лумо, дээл, бүс, малгай, гутал, зодог, шуудаг, медаль. Лумог наагаад дээр нь хувцсыг нь нааж хувцасла! Наалт дээр дарж хуулж үзээрэй.</span><span class="en">The Naadam collection: Lumo plus a deel, sash, hats, boots, zodog, shuudag and a medal. Stick Lumo down, then stick the clothes on top to dress him up! Tap a sticker to peel it.</span></p>
  <div class="swall" id="swall">
-   <span class="sk2 w2" style="--r:-6deg;--i:0"><img src="a/st-01-slogan.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:8deg;--i:1"><img src="a/st-04-happy.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:-9deg;--i:2"><img src="a/st-08-love.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:5deg;--i:3"><img src="a/st-15-coins.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:-4deg;--i:4"><img src="a/st-07-wow.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:10deg;--i:5"><img src="a/st-14-badge.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 w2" style="--r:3deg;--i:6"><img src="a/st-02-banner.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:-7deg;--i:7"><img src="a/st-10-lol.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:6deg;--i:8"><img src="a/st-16-done.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:-10deg;--i:9"><img src="a/st-12-hello.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:7deg;--i:10"><img src="a/st-17-unlocked.webp" alt="" loading="lazy"><i class="peel"></i></span>
-   <span class="sk2 " style="--r:-5deg;--i:11"><img src="a/st-11-proud.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 w2" style="--r:-5deg;--i:0"><img src="a/p2-01-naadam-title.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:7deg;--i:1"><img src="a/p2-03-lumo-plain.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-8deg;--i:2"><img src="a/p2-05-deel-hat.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:5deg;--i:3"><img src="a/p2-07-deel.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-4deg;--i:4"><img src="a/p2-09-sash.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:9deg;--i:5"><img src="a/p2-06-wrestler-hat.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 w2" style="--r:3deg;--i:6"><img src="a/p2-02-naadam-greeting.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-7deg;--i:7"><img src="a/p2-08-zodog.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:6deg;--i:8"><img src="a/p2-10-shuudag.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-9deg;--i:9"><img src="a/p2-13-medal.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:7deg;--i:10"><img src="a/p2-11-boots.webp" alt="" loading="lazy"><i class="peel"></i></span>
+   <span class="sk2 " style="--r:-5deg;--i:11"><img src="a/p2-16-love.webp" alt="" loading="lazy"><i class="peel"></i></span>
+ </div>
+
+
+ <div class="dressup" id="dressup" data-mn="Намайг хувцаслаад үзээрэй!" data-en="Try dressing me up!">
+  <div class="dstage" id="dstage" aria-live="polite">
+   <img class="dl lb b1 on" src="a/d-lumo-plain.webp" alt="Lumo">
+   <img class="dl lb b2" src="a/d-lumo-plain-2.webp" alt="">
+   <img class="dl pc" data-look="deel wrestler" data-o="1" src="a/d-boots.webp" alt="">
+   <img class="dl pc" data-look="deel" data-o="2" src="a/d-deel.webp" alt="">
+   <img class="dl pc" data-look="deel" data-o="3" src="a/d-sash.webp" alt="">
+   <img class="dl pc" data-look="deel" data-o="4" src="a/d-deel-hat.webp" alt="">
+   <img class="dl pc" data-look="wrestler" data-o="2" src="a/d-shuudag.webp" alt="">
+   <img class="dl pc" data-look="wrestler" data-o="3" src="a/d-zodog.webp" alt="">
+   <img class="dl pc" data-look="wrestler" data-o="4" src="a/d-wrestler-hat.webp" alt="">
+   <img class="dl pc" data-look="wrestler" data-o="5" src="a/d-medal.webp" alt="">
+  </div>
+  <div class="dside">
+   <h3><span class="mn">Лумог хувцаслаарай</span><span class="en">Dress up Lumo</span></h3>
+   <div class="dbtns" id="dbtns" role="group">
+    <button type="button" class="on" data-look="plain"><span class="mn">Энгийн Лумо</span><span class="en">Plain Lumo</span></button>
+    <button type="button" data-look="deel"><span class="mn">Дээлтэй</span><span class="en">Deel look</span></button>
+    <button type="button" data-look="wrestler"><span class="mn">Бөх</span><span class="en">Wrestler look</span></button>
+   </div>
+   <p class="dparts" id="dparts"><span class="mn">Эндээс эхэл: энгийн Лумо наалт.</span><span class="en">Start here: the plain Lumo sticker.</span></p>
+  </div>
  </div>
  <ol class="peelflow" id="peelflow">
   <li><b>1</b><span class="mn">Лангуунаас ав</span><span class="en">Get a sheet</span></li>
   <li><b>2</b><span class="mn">Хуулж ав</span><span class="en">Peel it</span></li>
-  <li><b>3</b><span class="mn">Хүссэн газраа наа</span><span class="en">Stick it anywhere</span></li>
+  <li><b>3</b><span class="mn">Лумог хувцасла</span><span class="en">Dress Lumo up</span></li>
  </ol>
  <div class="stshow">
-  <figure class="sheet tilt"><img src="a/pack1.webp" alt="Lumo sticker sheet" loading="lazy"><i class="shine"></i><figcaption><span class="mn">Наалтын дизайн</span><span class="en">Sticker design</span></figcaption></figure>
+  <figure class="sheet tilt"><img src="a/pack2.webp" alt="Dress-Up Lumo sticker sheet" loading="lazy"><i class="shine"></i><figcaption><span class="mn">Наалтын дизайн</span><span class="en">Sticker design</span></figcaption></figure>
   <figure class="lapfig" id="lapfig" data-mn="Зөөврийн компьютер дээр наавал ийм харагдана!" data-en="This is how I look on a laptop!">
    <div class="laptop tilt" aria-hidden="true">
     <div class="lid">
      <img class="lg" src="a/logo.svg" alt="">
-     <img class="sk k1" src="a/st-01-slogan.webp" alt=""><img class="sk k2" src="a/st-08-love.webp" alt="">
-     <img class="sk k3" src="a/st-15-coins.webp" alt=""><img class="sk k4" src="a/st-17-unlocked.webp" alt=""><img class="sk k5" src="a/st-16-done.webp" alt="">
+     <img class="sk k1" src="a/p2-01-naadam-title.webp" alt=""><img class="sk k2" src="a/p2-wrestler-look.webp" alt="">
+     <img class="sk k3" src="a/p2-13-medal.webp" alt=""><img class="sk k4" src="a/p2-deel-look.webp" alt=""><img class="sk k5" src="a/p2-12-bow.webp" alt="">
     </div>
     <div class="base"></div>
    </div>
@@ -1034,6 +1076,24 @@ if(!RM){
  if(RM){w.classList.add('in');lf.classList.add('in')}else{io.observe(w);io.observe(lf)}
  w.addEventListener('click',e=>{const k=e.target.closest('.sk2');if(!k)return;w.querySelectorAll('.lift').forEach(x=>{if(x!==k)x.classList.remove('lift')});k.classList.toggle('lift');
   if(k.classList.contains('lift'))say('Хуулаад наачих!','Peel it and stick it!','happy',2200)});
+})();
+
+/* ---------- v11: dress up Lumo ---------- */
+(()=>{const st=$('dstage'),bt=$('dbtns'),pt=$('dparts');if(!st)return;
+ const TXT={plain:['Эндээс эхэл: энгийн Лумо наалт.','Start here: the plain Lumo sticker.'],deel:['Дээл + бүс + малгай + гутал','Deel + sash + hat + boots'],wrestler:['Зодог + шуудаг + жанжин малгай + гутал + медаль','Zodog + shuudag + general\'s hat + boots + medal']};
+ const SAY={plain:['Би энгийн Лумо!','I\'m plain Lumo!'],deel:['Дээлээ өмслөө. Сайхан наадаарай!','Deel on. Happy Naadam!'],wrestler:['Бөх Лумо түрүүлэв!','Wrestler Lumo wins!']};
+ let look='plain',auto=true,timers=[];
+ const set=(l,talk)=>{look=l;timers.forEach(clearTimeout);timers=[];
+  bt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.look===l));
+  st.querySelector('.b1').classList.toggle('on',l!=='wrestler');st.querySelector('.b2').classList.toggle('on',l==='wrestler');
+  st.querySelectorAll('.pc').forEach(p=>p.classList.remove('on'));
+  const ps=[...st.querySelectorAll('.pc')].filter(p=>p.dataset.look.split(' ').includes(l)).sort((a,b)=>a.dataset.o-b.dataset.o);
+  ps.forEach((p,k)=>timers.push(setTimeout(()=>{p.classList.add('on');if(k===ps.length-1){st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}},RM?0:250+k*320)));
+  pt.innerHTML='<span class="mn">'+TXT[l][0]+'</span><span class="en">'+TXT[l][1]+'</span>';
+  if(talk)say(SAY[l][0],SAY[l][1],'proud',2400)};
+ bt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;set(b.dataset.look,true)});
+ const order=['plain','deel','wrestler'];let cyc=null;
+ new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&auto&&!cyc&&!RM){cyc=setInterval(()=>{if(!auto){clearInterval(cyc);return}set(order[(order.indexOf(look)+1)%3])},3600)}else if(!e.isIntersecting&&cyc){clearInterval(cyc);cyc=null}}},{threshold:.4}).observe(st);
 })();
 
 /* ---------- one animation loop: parallax, buddy spring, limb physics ---------- */
